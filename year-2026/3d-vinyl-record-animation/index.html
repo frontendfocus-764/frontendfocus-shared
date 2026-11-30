@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Vinyl Record Animation | HTML, CSS & JavaScript</title>
+  <link rel="stylesheet" href="frontendfocus.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Herr+Von+Muellerhoff&family=Inter:wght@300;400;500;600&family=Mrs+Saint+Delafield&display=swap"
+    rel="stylesheet">
+
+</head>
+<body class="studio-bg min-h-screen flex flex-col items-center justify-between px-5 py-8 sm:py-10 selection:bg-white/20 selection:text-white">
+  <!-- Top spacer for balanced vertical centering -->
+  <div class="h-4 sm:h-6" aria-hidden="true"></div>
+
+  <!-- Main Centerpiece Showcase -->
+  <main class="relative flex flex-col items-center justify-center w-full max-w-xl my-auto">
+    <!-- Ambient studio glow behind the icon -->
+    <div class="ambient-glow" aria-hidden="true"></div>
+
+    <!-- 3D Perspective Stage -->
+    <div class="icon-stage">
+      <div
+        id="vinylIcon"
+        class="squircle-wrapper"
+        role="button"
+        tabindex="0"
+        aria-label="Interactive Vinyl App Icon — Click to toggle turntable spin"
+        title="Click to Play / Pause Spin"
+      >
+        <!-- Multi-layered elevated drop shadow -->
+        <div class="squircle-shadow" aria-hidden="true"></div>
+
+        <!-- Squircle Icon Container -->
+        <div class="squircle-body">
+          <!-- Soft interior lighting -->
+          <div class="squircle-interior-light" aria-hidden="true"></div>
+
+          <!-- Animated Vinyl Record -->
+          <div class="vinyl-elevator" id="vinylElevator">
+            <div class="vinyl-disc-shadow" aria-hidden="true"></div>
+
+            <div class="vinyl-disc">
+              <!-- Grooved spinning platter -->
+              <div class="vinyl-platter" id="vinylPlatter"></div>
+
+              <!-- Stationary overhead studio specular reflection -->
+              <div class="vinyl-specular" aria-hidden="true"></div>
+
+              <!-- Rim depth -->
+              <div class="vinyl-rim" aria-hidden="true"></div>
+
+              <!-- Brushed silver / iridescent center label -->
+              <div class="vinyl-label-ring">
+                <div class="vinyl-label-metallic">
+                  <div class="vinyl-label-spin-accent" id="labelSpinAccent"></div>
+                  <div class="vinyl-spindle-collar">
+                    <div class="vinyl-spindle-hole"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sculpted Front Curved Sleeve Pocket (SVG for razor-sharp retina curves) -->
+          <div class="sleeve-pocket-layer" aria-hidden="true">
+            <svg
+              class="sleeve-svg"
+              viewBox="0 0 400 400"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              preserveAspectRatio="none"
+            >
+              <defs>
+                <!-- Soft ambient shadow cast by the pocket lip onto the vinyl behind it -->
+                <filter id="pocketCastShadow" x="-10%" y="-10%" width="120%" height="130%">
+                  <feDropShadow dx="0" dy="-5" stdDeviation="6.5" flood-color="#000000" flood-opacity="0.22" />
+                </filter>
+
+                <!-- Primary pearl-white sculpted sleeve gradient -->
+                <linearGradient id="sleeveSurface" x1="200" y1="204" x2="200" y2="400" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#f7f8fa" />
+                  <stop offset="16%" stop-color="#eceef2" />
+                  <stop offset="52%" stop-color="#e3e6ec" />
+                  <stop offset="86%" stop-color="#f5f6f9" />
+                  <stop offset="100%" stop-color="#ffffff" />
+                </linearGradient>
+
+                <!-- Soft concave sculpted shading in the center pocket -->
+                <radialGradient id="sleeveSculptCenter" cx="50%" cy="66%" r="48%">
+                  <stop offset="0%" stop-color="#cfd4de" stop-opacity="0.58" />
+                  <stop offset="58%" stop-color="#e1e5ed" stop-opacity="0.22" />
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                </radialGradient>
+
+                <!-- Left & right vertical pillow highlights -->
+                <linearGradient id="sleeveSideSheen" x1="0" y1="260" x2="400" y2="260" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.88" />
+                  <stop offset="9%" stop-color="#d2d6df" stop-opacity="0.32" />
+                  <stop offset="28%" stop-color="#ffffff" stop-opacity="0.06" />
+                  <stop offset="72%" stop-color="#ffffff" stop-opacity="0.06" />
+                  <stop offset="91%" stop-color="#d2d6df" stop-opacity="0.32" />
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0.88" />
+                </linearGradient>
+
+                <!-- Specular highlight gradient along the curved top lip -->
+                <linearGradient id="lipHighlight" x1="0" y1="210" x2="400" y2="210" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+                  <stop offset="24%" stop-color="#ffffff" stop-opacity="1" />
+                  <stop offset="50%" stop-color="#ffffff" stop-opacity="0.82" />
+                  <stop offset="76%" stop-color="#ffffff" stop-opacity="1" />
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0.95" />
+                </linearGradient>
+
+                <!-- Subtle underside shadow right below the top lip -->
+                <linearGradient id="lipUnderShadow" x1="200" y1="208" x2="200" y2="268" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#8b92a0" stop-opacity="0.32" />
+                  <stop offset="100%" stop-color="#8b92a0" stop-opacity="0" />
+                </linearGradient>
+
+                <!-- Clip path matching the pocket silhouette -->
+                <clipPath id="pocketClip">
+                  <path d="M 0 212 L 88 212 C 110 212, 122 224, 140 236 C 161 250, 180 256, 200 256 C 220 256, 239 250, 260 236 C 278 224, 290 212, 312 212 L 400 212 L 400 400 L 0 400 Z" />
+                </clipPath>
+              </defs>
+
+              <!-- Base sculpted pocket with soft cast shadow onto the vinyl -->
+              <path
+                d="M 0 212 L 88 212 C 110 212, 122 224, 140 236 C 161 250, 180 256, 200 256 C 220 256, 239 250, 260 236 C 278 224, 290 212, 312 212 L 400 212 L 400 400 L 0 400 Z"
+                fill="url(#sleeveSurface)"
+                filter="url(#pocketCastShadow)"
+              />
+
+              <!-- Interior sculpted shading clipped neatly inside the pocket -->
+              <g clip-path="url(#pocketClip)">
+                <!-- Soft concave center shadow -->
+                <rect x="0" y="200" width="400" height="200" fill="url(#sleeveSculptCenter)" />
+                <!-- Side glossy pillow highlights -->
+                <rect x="0" y="200" width="400" height="200" fill="url(#sleeveSideSheen)" />
+                <!-- Subtle curved bevel shadow just beneath the top edge -->
+                <path
+                  d="M 0 216 L 88 216 C 109 216, 121 228, 139 240 C 160 254, 179 260, 200 260 C 221 260, 240 254, 261 240 C 279 228, 291 216, 312 216 L 400 216"
+                  stroke="url(#lipUnderShadow)"
+                  stroke-width="10"
+                  stroke-linecap="round"
+                  fill="none"
+                />
+              </g>
+
+              <!-- Crisp specular white rim highlight along the curved sleeve lip -->
+              <path
+                d="M 0 212.5 L 88 212.5 C 110 212.5, 122 224.5, 140 236.5 C 161 250.5, 180 256.5, 200 256.5 C 220 256.5, 239 250.5, 260 236.5 C 278 224.5, 290 212.5, 312 212.5 L 400 212.5"
+                stroke="url(#lipHighlight)"
+                stroke-width="3"
+                fill="none"
+              />
+            </svg>
+          </div>
+
+          <!-- Custom Signature: "Soharab" -->
+          <div class="signature-container">
+            <span class="signature-text">Frontend</span>
+          </div>
+
+          <!-- Holographic Collector Sticker Badge -->
+          <div class="collector-badge" aria-label="Scan Organize Discover — Collector's Choice">
+            <div class="badge-holo-top">
+              <div class="badge-micro">
+                SCAN<span class="divider">|</span>ORGANIZE
+              </div>
+              <div class="badge-main">DISCOVER</div>
+            </div>
+            <div class="badge-black-bottom">
+              <span class="badge-footer-text">COLLECTOR'S CHOICE</span>
+            </div>
+          </div>
+
+          <!-- Outer Squircle Glass Rim Highlight -->
+          <div class="squircle-glass-rim" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Minimal Interactive Studio Controls -->
+    <div class="mt-10 sm:mt-12 flex flex-col items-center gap-3 z-10">
+      <div class="control-pill rounded-full p-1.5 flex items-center gap-1.5">
+        <!-- Play / Pause Turntable Spin Toggle -->
+        <button
+          id="toggleSpinBtn"
+          type="button"
+          class="pill-btn active rounded-full px-4 py-2 text-xs sm:text-[13px] font-medium text-zinc-200 flex items-center gap-2.5 cursor-pointer"
+          aria-pressed="true"
+        >
+          <span id="spinStatusDot" class="status-dot" aria-hidden="true"></span>
+          <span id="spinBtnLabel">Spinning · 33⅓ RPM</span>
+        </button>
+
+        <div class="w-px h-4 bg-white/10" aria-hidden="true"></div>
+
+        <!-- Slide / Peek Record Toggle -->
+        <button
+          id="togglePeekBtn"
+          type="button"
+          class="pill-btn rounded-full px-4 py-2 text-xs sm:text-[13px] font-medium text-zinc-300 flex items-center gap-2 cursor-pointer"
+          aria-pressed="false"
+        >
+          <svg
+            id="peekIcon"
+            class="w-3.5 h-3.5 transition-transform duration-300"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <polyline points="18 15 12 9 6 15"></polyline>
+          </svg>
+          <span id="peekBtnLabel">Peek Record</span>
+        </button>
+      </div>
+
+      <p class="text-[11px] tracking-wide text-zinc-500 font-normal">
+        Hover to lift · Move cursor to tilt · Click icon to pause
+      </p>
+    </div>
+  </main>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+ <script src="frontendfocus.js"></script>
+</body>
+</html>

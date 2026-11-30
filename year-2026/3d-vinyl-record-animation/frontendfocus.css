@@ -1,0 +1,646 @@
+ :root {
+      --icon-size: min(364px, 84vw);
+      --squircle-radius: 22.8%;
+      --holo-shift-x: 50%;
+      --holo-shift-y: 50%;
+      --light-angle: 0deg;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: #08080a;
+      color: #f4f4f6;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* =========================================================================
+       STUDIO BACKDROP & AMBIENT LIGHTING
+       ========================================================================= */
+    .studio-bg {
+      background:
+        radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.065) 0%, rgba(160, 175, 210, 0.025) 28%, rgba(8, 8, 10, 0) 64%),
+        radial-gradient(circle at 50% 100%, rgba(120, 140, 190, 0.04) 0%, rgba(8, 8, 10, 0) 50%),
+        #08080a;
+    }
+
+    /* Subtle breathing studio aura behind the icon */
+    .ambient-glow {
+      position: absolute;
+      width: calc(var(--icon-size) * 1.48);
+      height: calc(var(--icon-size) * 1.48);
+      border-radius: 50%;
+      background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.09) 0%,
+        rgba(195, 215, 255, 0.045) 34%,
+        rgba(235, 190, 255, 0.02) 56%,
+        rgba(8, 8, 10, 0) 74%
+      );
+      filter: blur(36px);
+      pointer-events: none;
+      animation: ambientPulse 7s ease-in-out infinite alternate;
+      z-index: 0;
+    }
+
+    @keyframes ambientPulse {
+      0% {
+        opacity: 0.72;
+        transform: scale(0.96);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1.04);
+      }
+    }
+
+    /* =========================================================================
+       3D PERSPECTIVE STAGE & SQUIRCLE ICON BASE
+       ========================================================================= */
+    .icon-stage {
+      perspective: 1100px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .squircle-wrapper {
+      width: var(--icon-size);
+      height: var(--icon-size);
+      position: relative;
+      transform-style: preserve-3d;
+      will-change: transform;
+      cursor: pointer;
+      user-select: none;
+      border-radius: var(--squircle-radius);
+      transition: filter 0.35s ease;
+    }
+
+    /* Realistic multi-layered studio shadow beneath the squircle */
+    .squircle-shadow {
+      position: absolute;
+      inset: 4%;
+      border-radius: var(--squircle-radius);
+      box-shadow:
+        0 34px 70px -12px rgba(0, 0, 0, 0.85),
+        0 18px 34px -8px rgba(0, 0, 0, 0.7),
+        0 0 60px -10px rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+      transform: translateZ(-24px);
+    }
+
+    /* Main iOS-style squircle body */
+    .squircle-body {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: var(--squircle-radius);
+      overflow: hidden;
+      background: linear-gradient(155deg, #ffffff 0%, #f6f7f9 52%, #e8eaef 100%);
+      box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 0.98),
+        inset 0 -3px 6px rgba(130, 136, 150, 0.25),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.85),
+        0 1px 2px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Soft interior cavity gradient behind the vinyl */
+    .squircle-interior-light {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 48%, rgba(0, 0, 0, 0.09) 0%, rgba(0, 0, 0, 0.02) 48%, transparent 72%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(242, 244, 248, 0.4) 55%, rgba(220, 224, 232, 0.5) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* =========================================================================
+       VINYL RECORD ASSEMBLY (ANIMATED & INTERACTIVE)
+       ========================================================================= */
+    .vinyl-elevator {
+      position: absolute;
+      top: 7.4%;
+      left: 6.8%;
+      width: 86.4%;
+      height: 86.4%;
+      z-index: 2;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    /* Hover or Peek mode glides the record smoothly upward out of the sleeve */
+    .squircle-wrapper:hover .vinyl-elevator,
+    .squircle-wrapper.is-peeking .vinyl-elevator {
+      transform: translateY(-6.8%);
+    }
+
+    .squircle-wrapper.is-peeking:hover .vinyl-elevator {
+      transform: translateY(-8.2%);
+    }
+
+    /* Ambient drop shadow cast by the vinyl disc onto the white casing */
+    .vinyl-disc-shadow {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      box-shadow:
+        0 10px 24px rgba(0, 0, 0, 0.38),
+        0 2px 6px rgba(0, 0, 0, 0.28);
+      pointer-events: none;
+    }
+
+    /* Outer vinyl disc shell */
+    .vinyl-disc {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #0d0e11;
+      box-shadow:
+        inset 0 0 0 1.5px rgba(255, 255, 255, 0.14),
+        inset 0 0 14px rgba(0, 0, 0, 0.95);
+    }
+
+    /* Rotating grooved platter (driven smoothly via JS requestAnimationFrame) */
+    .vinyl-platter {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      will-change: transform;
+      /* Fine concentric vinyl micro-grooves + subtle LP track band separations */
+      background:
+        /* Track separation bands */
+        radial-gradient(
+          circle at center,
+          transparent 0%,
+          transparent 34%,
+          rgba(255, 255, 255, 0.055) 34.4%,
+          transparent 35.1%,
+          transparent 53.5%,
+          rgba(255, 255, 255, 0.045) 54%,
+          transparent 54.6%,
+          transparent 72.8%,
+          rgba(255, 255, 255, 0.05) 73.2%,
+          transparent 73.8%,
+          transparent 93%,
+          rgba(255, 255, 255, 0.09) 96.5%,
+          rgba(0, 0, 0, 0.85) 100%
+        ),
+        /* High-density concentric micro-grooves */
+        repeating-radial-gradient(
+          circle at center,
+          rgba(255, 255, 255, 0.055) 0px,
+          rgba(255, 255, 255, 0.01) 0.9px,
+          rgba(0, 0, 0, 0.72) 1.7px,
+          rgba(22, 23, 27, 0.9) 2.6px
+        ),
+        /* Subtle rotating micro-sheen variation so rotation is vividly perceptible */
+        conic-gradient(
+          from 0deg,
+          rgba(255, 255, 255, 0.04) 0deg,
+          rgba(0, 0, 0, 0) 40deg,
+          rgba(255, 255, 255, 0.05) 115deg,
+          rgba(0, 0, 0, 0) 175deg,
+          rgba(255, 255, 255, 0.035) 250deg,
+          rgba(0, 0, 0, 0) 320deg,
+          rgba(255, 255, 255, 0.04) 360deg
+        ),
+        radial-gradient(circle at center, #1c1d22 0%, #0b0c0f 100%);
+    }
+
+    /* Stationary studio specular reflection (stays aligned with overhead light while disc spins) */
+    .vinyl-specular {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      pointer-events: none;
+      background: conic-gradient(
+        from calc(-38deg + var(--light-angle)),
+        rgba(255, 255, 255, 0) 0deg,
+        rgba(255, 255, 255, 0.19) 22deg,
+        rgba(255, 255, 255, 0.04) 44deg,
+        rgba(255, 255, 255, 0) 78deg,
+        rgba(255, 255, 255, 0) 168deg,
+        rgba(255, 255, 255, 0.16) 198deg,
+        rgba(255, 255, 255, 0.03) 224deg,
+        rgba(255, 255, 255, 0) 265deg,
+        rgba(255, 255, 255, 0) 360deg
+      );
+      mix-blend-mode: screen;
+    }
+
+    /* Subtle rim highlight around the vinyl edge */
+    .vinyl-rim {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      pointer-events: none;
+      box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 0.24),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.8);
+    }
+
+    /* Brushed-silver / iridescent center label */
+    .vinyl-label-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 34.5%;
+      height: 34.5%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: linear-gradient(145deg, #2b2d34 0%, #0d0e12 100%);
+      padding: 2.2%;
+      box-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.65),
+        inset 0 1px 1px rgba(255, 255, 255, 0.22);
+    }
+
+    .vinyl-label-metallic {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      /* Brushed silver + subtle CD-like prismatic sheen matching the reference aesthetic */
+      background:
+        conic-gradient(
+          from 25deg,
+          #e8ecf2 0deg,
+          #9ca3af 38deg,
+          #f5f8fc 72deg,
+          #c9d9ee 98deg,
+          #d7c8e8 118deg,
+          #757c8a 160deg,
+          #eef2f7 215deg,
+          #b8d8dc 248deg,
+          #e5c8d8 268deg,
+          #7c828f 312deg,
+          #e8ecf2 360deg
+        );
+      box-shadow:
+        inset 0 0 0 1.5px rgba(255, 255, 255, 0.65),
+        inset 0 0 10px rgba(0, 0, 0, 0.38);
+    }
+
+    /* Fine circular brushed-metal texture on the silver label */
+    .vinyl-label-metallic::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: repeating-radial-gradient(
+        circle at center,
+        rgba(255, 255, 255, 0.08) 0px,
+        rgba(0, 0, 0, 0.05) 1px,
+        transparent 2px
+      );
+      opacity: 0.7;
+    }
+
+    /* Subtle rotating notch/marker on the metallic label to emphasize spin */
+    .vinyl-label-spin-accent {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 0deg,
+        rgba(255, 255, 255, 0.26) 0deg,
+        transparent 32deg,
+        transparent 180deg,
+        rgba(0, 0, 0, 0.14) 210deg,
+        transparent 250deg
+      );
+      will-change: transform;
+    }
+
+    /* Inner black collar around the spindle hole */
+    .vinyl-spindle-collar {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 44%;
+      height: 44%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #24262c 0%, #07080a 72%);
+      box-shadow:
+        0 1px 4px rgba(0, 0, 0, 0.5),
+        inset 0 1px 1.5px rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Crisp white spindle hole */
+    .vinyl-spindle-hole {
+      width: 42%;
+      height: 42%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 35%, #ffffff 0%, #e7e9ef 100%);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+
+    /* =========================================================================
+       FRONT SCULPTED CURVED SLEEVE POCKET
+       ========================================================================= */
+    .sleeve-pocket-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .sleeve-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* =========================================================================
+       CUSTOM HANDWRITTEN SIGNATURE ("Soharab")
+       ========================================================================= */
+    .signature-container {
+      position: absolute;
+      left: 5.5%;
+      bottom: 8.5%;
+      width: 48%;
+      z-index: 8;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .signature-text {
+      font-family: 'Mrs Saint Delafield', 'Herr Von Muellerhoff', cursive;
+      font-size: calc(var(--icon-size) * 0.185);
+      line-height: 0.9;
+      color: #101216;
+      letter-spacing: 0.01em;
+      transform: rotate(-7.5deg);
+      transform-origin: left center;
+      white-space: nowrap;
+      padding: 6px 14px 10px 6px;
+      /* Subtle ink-on-sleeve depth */
+      text-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.65),
+        0 2px 4px rgba(0, 0, 0, 0.12);
+      /* Pen-stroke reveal animation on load */
+      clip-path: inset(0 100% 0 0);
+      opacity: 0;
+      animation: signatureWrite 1.75s cubic-bezier(0.25, 0.8, 0.25, 1) 0.35s forwards;
+    }
+
+    @keyframes signatureWrite {
+      0% {
+        clip-path: inset(0 100% 0 0);
+        opacity: 0.15;
+        filter: blur(0.6px);
+      }
+      15% {
+        opacity: 1;
+        filter: blur(0);
+      }
+      100% {
+        clip-path: inset(0 0% 0 0);
+        opacity: 1;
+        filter: blur(0);
+      }
+    }
+
+    /* =========================================================================
+       HOLOGRAPHIC COLLECTOR STICKER BADGE
+       ========================================================================= */
+    .collector-badge {
+      position: absolute;
+      right: 9.2%;
+      bottom: 10.8%;
+      width: 31.8%;
+      height: 22.8%;
+      z-index: 9;
+      border-radius: calc(var(--icon-size) * 0.036);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: #0d0e12;
+      box-shadow:
+        0 6px 14px rgba(0, 0, 0, 0.24),
+        0 2px 4px rgba(0, 0, 0, 0.18),
+        0 0 0 1px rgba(255, 255, 255, 0.65);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .squircle-wrapper:hover .collector-badge {
+      transform: translateY(-1px) scale(1.015);
+      box-shadow:
+        0 9px 18px rgba(0, 0, 0, 0.28),
+        0 2px 5px rgba(0, 0, 0, 0.2),
+        0 0 0 1px rgba(255, 255, 255, 0.85);
+    }
+
+    /* Top ~68% iridescent holographic foil section */
+    .badge-holo-top {
+      position: relative;
+      height: 68%;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4% 4% 2%;
+      overflow: hidden;
+      background: linear-gradient(
+        118deg,
+        #f8d4e8 0%,
+        #d6e8ff 18%,
+        #d4f7ea 36%,
+        #fff1cc 54%,
+        #e5d4ff 72%,
+        #cceeff 88%,
+        #f8d4e8 100%
+      );
+      background-size: 260% 260%;
+      animation: holoShimmer 6.5s ease-in-out infinite;
+    }
+
+    /* Interactive holographic foil glint responding to mouse position */
+    .badge-holo-top::before {
+      content: '';
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(
+        circle at var(--holo-shift-x) var(--holo-shift-y),
+        rgba(255, 255, 255, 0.72) 0%,
+        rgba(190, 240, 255, 0.28) 28%,
+        rgba(255, 190, 235, 0.18) 52%,
+        transparent 72%
+      );
+      mix-blend-mode: overlay;
+      pointer-events: none;
+    }
+
+    /* Sweeping diagonal glossy reflection across the foil */
+    .badge-holo-top::after {
+      content: '';
+      position: absolute;
+      top: -60%;
+      left: -120%;
+      width: 75%;
+      height: 220%;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.55) 50%,
+        transparent 100%
+      );
+      transform: rotate(24deg);
+      animation: badgeGlintSweep 5.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes holoShimmer {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    @keyframes badgeGlintSweep {
+      0%,
+      58% {
+        left: -120%;
+        opacity: 0;
+      }
+      66% {
+        opacity: 0.9;
+      }
+      88%,
+      100% {
+        left: 165%;
+        opacity: 0;
+      }
+    }
+
+    .badge-micro {
+      position: relative;
+      z-index: 2;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: calc(var(--icon-size) * 0.029);
+      letter-spacing: 0.13em;
+      color: #16181e;
+      line-height: 1.05;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .badge-micro .divider {
+      opacity: 0.5;
+      margin: 0 2px;
+    }
+
+    .badge-main {
+      position: relative;
+      z-index: 2;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: calc(var(--icon-size) * 0.075);
+      letter-spacing: 0.055em;
+      color: #0b0c10;
+      line-height: 0.96;
+      text-transform: uppercase;
+      margin-top: 1px;
+    }
+
+    /* Bottom ~32% solid sleek black strip */
+    .badge-black-bottom {
+      height: 32%;
+      width: 100%;
+      background: linear-gradient(180deg, #121318 0%, #07080b 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4%;
+    }
+
+    .badge-footer-text {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: calc(var(--icon-size) * 0.031);
+      letter-spacing: 0.1em;
+      color: #f4f5f8;
+      text-transform: uppercase;
+      white-space: nowrap;
+      line-height: 1;
+    }
+
+    /* Glossy top-edge inner glass highlight over the whole squircle */
+    .squircle-glass-rim {
+      position: absolute;
+      inset: 0;
+      border-radius: var(--squircle-radius);
+      pointer-events: none;
+      z-index: 12;
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.92),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.12);
+    }
+
+    /* =========================================================================
+       MINIMAL CONTROLS
+       ========================================================================= */
+    .control-pill {
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .pill-btn {
+      transition: background-color 0.22s ease, color 0.22s ease, transform 0.18s ease;
+    }
+
+    .pill-btn:hover {
+      background: rgba(255, 255, 255, 0.09);
+      color: #ffffff;
+    }
+
+    .pill-btn:active {
+      transform: scale(0.96);
+    }
+
+    .pill-btn.active {
+      background: rgba(255, 255, 255, 0.13);
+      color: #ffffff;
+    }
+
+    /* Spinning mini indicator dot inside Play/Pause button */
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 8px rgba(74, 222, 128, 0.8);
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .status-dot.paused {
+      background: #71717a;
+      box-shadow: none;
+    }
