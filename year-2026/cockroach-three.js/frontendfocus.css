@@ -1,0 +1,37 @@
+:root {
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+html,
+body {
+  height: 100%;
+  background: #0d0a08;
+  overflow: hidden;
+}
+#c {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: none;
+}
+#c:active {
+  cursor: grabbing;
+}
+.vig {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    transparent 45%,
+    rgba(5, 3, 2, 0.75) 100%
+  );
+}
