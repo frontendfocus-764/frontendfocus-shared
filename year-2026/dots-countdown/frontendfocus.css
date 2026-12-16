@@ -1,0 +1,406 @@
+
+@import url("https://fonts.bunny.net/css?family=jura:300,500");
+
+/* =========================
+   General Styling
+========================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+:root {
+    color-scheme: dark;
+
+    --bg-dark: rgb(24 24 27);
+    --bg-light: rgb(248 244 238);
+    --txt-light: rgb(10 10 10);
+    --txt-dark: rgb(245 245 245);
+    --line-light: rgb(0 0 0 / 0.25);
+    --line-dark: rgb(255 255 255 / 0.25);
+
+    --canvas-bg: light-dark(var(--bg-light), var(--bg-dark));
+    --canvas-txt: light-dark(var(--txt-light), var(--txt-dark));
+    --canvas-lines: light-dark(var(--line-light), var(--line-dark));
+
+    --dots-color: limegreen;
+    --dots-off-color: gold;
+    --dots-off-scale: 0.1;
+    --dots-off-opacity: 0.35;
+}
+
+body {
+    background-color: var(--canvas-bg);
+    color: var(--canvas-txt);
+    min-height: 100svh;
+    margin: 0;
+    padding: 2rem;
+    font-family: "Jura", sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    display: grid;
+    place-content: center;
+    gap: 2rem;
+}
+
+/* =========================
+   Number Container
+========================= */
+
+.number {
+    --tens: attr(data-tens type(<integer>), 0);
+    --units: attr(data-units type(<integer>), 0);
+
+    display: flex;
+    gap: 25px;
+    padding: 6rem;
+    border: 1px solid var(--canvas-lines);
+    border-radius: 10px;
+    background: light-dark(rgb(1 1 1 / 0.02), rgb(255 255 255 / 0.02));
+    anchor-name: --a-numbers;
+}
+
+.number::before {
+    content: "countdown from " counter(tens) counter(units);
+    counter-reset: tens var(--tens) units var(--units);
+    color: var(--canvas-txt);
+    position: absolute;
+    position-anchor: --a-numbers;
+    position-area: block-start center;
+    translate: 0 -1em;
+    font-size: 0.8rem;
+}
+
+/* =========================
+   Dot Grid
+========================= */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(5, 20px);
+    grid-template-rows: repeat(7, 20px);
+    gap: 5px;
+}
+
+.grid[data-unit="tens"] {
+    --number: var(--tens);
+
+    animation: --k-number-cycle 100s linear forwards;
+
+    animation-delay: calc(
+        (var(--tens) - 10) * 10s +
+        (var(--units) - 10) * 1s +
+        5.5s
+    );
+
+    animation-iteration-count: 1;
+    animation-fill-mode: both;
+}
+
+.grid[data-unit="units"] {
+    --number: var(--units);
+
+    animation: --k-number-cycle 10s linear forwards;
+
+    animation-delay: calc((var(--units) - 10) * 1s);
+    animation-iteration-count: calc(var(--tens) + 1);
+}
+
+.grid > span {
+    display: grid;
+    place-items: center;
+    background: var(--dots-color);
+    border-radius: 9in;
+    opacity: 1;
+    scale: 1;
+
+    transition:
+        opacity 300ms ease-in-out,
+        scale 300ms ease-in-out,
+        background-color 300ms ease-in-out;
+}
+
+/* =========================
+   Number 0
+========================= */
+
+@container style(--number: 0) {
+    .grid > span:nth-child(1),
+    .grid > span:nth-child(5),
+    .grid > span:nth-child(n+7):nth-child(-n+9),
+    .grid > span:nth-child(n+12):nth-child(-n+14),
+    .grid > span:nth-child(n+17):nth-child(-n+19),
+    .grid > span:nth-child(n+22):nth-child(-n+24),
+    .grid > span:nth-child(n+27):nth-child(-n+29),
+    .grid > span:nth-child(31),
+    .grid > span:nth-child(35) {
+        scale: var(--dots-off-scale);
+        opacity: var(--dots-off-opacity);
+        background-color: var(--dots-off-color);
+    }
+}
+
+/* =========================
+   Number 1
+========================= */
+
+@container style(--number: 1) {
+    .grid > span:nth-child(n+1):nth-child(-n+2),
+    .grid > span:nth-child(n+4):nth-child(-n+6),
+    .grid > span:nth-child(n+9):nth-child(-n+12),
+    .grid > span:nth-child(n+14):nth-child(-n+17),
+    .grid > span:nth-child(n+19):nth-child(-n+22),
+    .grid > span:nth-child(n+24):nth-child(-n+27),
+    .grid > span:nth-child(n+29):nth-child(-n+31),
+    .grid > span:nth-child(35) {
+        scale: var(--dots-off-scale);
+        opacity: var(--dots-off-opacity);
+        background-color: var(--dots-off-color);
+    }
+}
+
+/* =========================
+   Number 2
+========================= */
+
+@container style(--number: 2) {
+    .grid > span:nth-child(1),
+    .grid > span:nth-child(5),
+    .grid > span:nth-child(n+7):nth-child(-n+9),
+    .grid > span:nth-child(n+11):nth-child(-n+14),
+    .grid > span:nth-child(n+16):nth-child(-n+18),
+    .grid > span:nth-child(n+20):nth-child(-n+22),
+    .grid > span:nth-child(n+24):nth-child(-n+26),
+    .grid > span:nth-child(n+28):nth-child(-n+30) {
+        scale: var(--dots-off-scale);
+        opacity: var(--dots-off-opacity);
+        background-color: var(--dots-off-color);
+    }
+}
+
+/* =========================
+   Number 3
+========================= */
+
+@container style(--number: 3) {
+    .grid > span:nth-child(1),
+    .grid > span:nth-child(31),
+    .grid > span:nth-child(n+5):nth-child(-n+9),
+    .grid > span:nth-child(n+11):nth-child(-n+14),
+    .grid > span:nth-child(16),
+    .grid > span:nth-child(n+20):nth-child(-n+24),
+    .grid > span:nth-child(n+26):nth-child(-n+29),
+    .grid > span:nth-child(35) {
+        scale: var(--dots-off-scale);
+        opacity: var(--dots-off-opacity);
+        background-color: var(--dots-off-color);
+    }
+}
+
+/* =========================
+   Number 4
+========================= */
+
+@container style(--number: 4) {
+    .grid > span:nth-child(n+1):nth-child(-n+3),
+    .grid > span:nth-child(n+5):nth-child(-n+7),
+    .grid > span:nth-child(n+10):nth-child(-n+11),
+    .grid > span:nth-child(13),
+    .grid > span:nth-child(15),
+    .grid > span:nth-child(n+17):nth-child(-n+18),
+    .grid > span:nth-child(20),
+    .grid > span:nth-child(n+26):nth-child(-n+28),
+    .grid > span:nth-child(n+30):nth-child(-n+33),
+    .grid > span:nth-child(35) {
+        scale: var(--dots-off-scale);
+        opacity: var(--dots-off-opacity);
+        background-color: var(--dots-off-color);
+    }
+}
+
+/* =========================
+   Number 5
+========================= */
+
+@container style(--number: 5) {
+    .grid > span:nth-child(n+7):nth-child(-n+10),
+    .grid > span:nth-child(n+12):nth-child(-n+15),
+    .grid > span:nth-child(n+21):nth-child(-n+24),
+    .grid > span:nth-child(n+27):nth-child(-n+29),
+    .grid > span:nth-child(31),
+    .grid > span:nth-child(35) {
+        scale: var(--dots-off-scale);
+        opacity: var(--dots-off-opacity);
+        background-color: var(--dots-off-color);
+    }
+}
+
+/* =========================
+   Number 6
+========================= */
+
+@container style(--number: 6) {
+    .grid > span:nth-child(1),
+    .grid > span:nth-child(5),
+    .grid > span:nth-child(n+7):nth-child(-n+10),
+    .grid > span:nth-child(n+12):nth-child(-n+15),
+    .grid > span:nth-child(n+22):nth-child(-n+24),
+    .grid > span:nth-child(n+27):nth-child(-n+29),
+    .grid > span:nth-child(31),
+    .grid > span:nth-child(35) {
+        scale: var(--dots-off-scale);
+        opacity: var(--dots-off-opacity);
+        background-color: var(--dots-off-color);
+    }
+}
+
+/* =========================
+   Number 7
+========================= */
+
+@container style(--number: 7) {
+    .grid > span:nth-child(n+6):nth-child(-n+9),
+    .grid > span:nth-child(n+11):nth-child(-n+13),
+    .grid > span:nth-child(n+15):nth-child(-n+17),
+    .grid > span:nth-child(n+19):nth-child(-n+21),
+    .grid > span:nth-child(n+23):nth-child(-n+26),
+    .grid > span:nth-child(n+28):nth-child(-n+31),
+    .grid > span:nth-child(n+33):nth-child(-n+35) {
+        scale: var(--dots-off-scale);
+        opacity: var(--dots-off-opacity);
+        background-color: var(--dots-off-color);
+    }
+}
+
+/* =========================
+   Number 8
+========================= */
+
+@container style(--number: 8) {
+    .grid > span:nth-child(1),
+    .grid > span:nth-child(5),
+    .grid > span:nth-child(n+7):nth-child(-n+9),
+    .grid > span:nth-child(n+12):nth-child(-n+14),
+    .grid > span:nth-child(16),
+    .grid > span:nth-child(20),
+    .grid > span:nth-child(n+22):nth-child(-n+24),
+    .grid > span:nth-child(n+27):nth-child(-n+29),
+    .grid > span:nth-child(31),
+    .grid > span:nth-child(35) {
+        scale: var(--dots-off-scale);
+        opacity: var(--dots-off-opacity);
+        background-color: var(--dots-off-color);
+    }
+}
+
+/* =========================
+   Number 9
+========================= */
+
+@container style(--number: 9) {
+    .grid > span:nth-child(1),
+    .grid > span:nth-child(5),
+    .grid > span:nth-child(n+7):nth-child(-n+9),
+    .grid > span:nth-child(n+12):nth-child(-n+14),
+    .grid > span:nth-child(16),
+    .grid > span:nth-child(n+21):nth-child(-n+24),
+    .grid > span:nth-child(n+26):nth-child(-n+29),
+    .grid > span:nth-child(31),
+    .grid > span:nth-child(35) {
+        scale: var(--dots-off-scale);
+        opacity: var(--dots-off-opacity);
+        background-color: var(--dots-off-color);
+    }
+}
+
+/* =========================
+   Countdown Animation
+========================= */
+
+@keyframes --k-number-cycle {
+    0% {
+        --number: 0;
+    }
+
+    10% {
+        --number: 9;
+    }
+
+    20% {
+        --number: 8;
+    }
+
+    30% {
+        --number: 7;
+    }
+
+    40% {
+        --number: 6;
+    }
+
+    50% {
+        --number: 5;
+    }
+
+    60% {
+        --number: 4;
+    }
+
+    70% {
+        --number: 3;
+    }
+
+    80% {
+        --number: 2;
+    }
+
+    90% {
+        --number: 1;
+    }
+
+    100% {
+        --number: 0;
+    }
+}
+
+/* =========================
+   Reload Button
+========================= */
+
+a.reload {
+    position: absolute;
+    position-anchor: --a-numbers;
+    position-area: block-end center;
+    top: 0.15em;
+    font-size: 2rem;
+    color: limegreen;
+    text-decoration: none;
+    display: grid;
+    place-items: center;
+}
+
+a.reload span {
+    font-size: 0.7rem;
+    transition: translate 150ms ease-in-out, opacity 150ms ease-in-out;
+    opacity: 0;
+    translate: 0 1em;
+}
+
+a.reload svg {
+    transition: rotate 500ms ease-in-out;
+}
+
+a.reload:hover {
+    color: gold;
+}
+
+a.reload:hover svg {
+    rotate: 1turn;
+}
+
+a.reload:hover span {
+    opacity: 1;
+    translate: 0 0;
+}
