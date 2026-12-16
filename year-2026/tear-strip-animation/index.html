@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="frontendfocus.css">
+    <title>Interactive CSS Tear Strip Animation</title>
+</head>
+<body>
+    <div class="tear-strip">
+      <div class="tear-strip__content" aria-hidden="true" aria-live="off">
+        <p>inner radius = outer radius - padding</p>
+      </div>
+      <span class="tear-strip__shadow"></span>
+      <div
+        class="tear-strip__strip"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.5"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"
+          ></path>
+        </svg>
+        <div class="tear-strip__back">
+          <div class="tear-strip__back-shadow"></div>
+          <div class="tear-strip__backing"></div>
+        </div>
+        <span class="strip-text"><span>Tear</span><span>&nbsp;open</span></span>
+      </div>
+      <div class="tear-strip__handle handle"></div>
+      <input type="range" min="0" max="100" step="1" value="0">
+    </div>
+    <script src="frontendfocus.js"></script>
+</body>
+</html>
