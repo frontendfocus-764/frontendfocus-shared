@@ -1,0 +1,169 @@
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #d2b48c;
+}
+
+.wild-west-scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.wild-west-scene__grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #d2b48c;
+  background-image: linear-gradient(rgba(139, 69, 19, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 69, 19, 0.1) 1px, transparent 1px),
+    linear-gradient(rgba(139, 69, 19, 0.2) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(139, 69, 19, 0.2) 2px, transparent 2px);
+  background-size:
+    20px 20px,
+    20px 20px,
+    100px 100px,
+    100px 100px;
+}
+
+.wild-west-scene__overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-repeat: repeat;
+  background-size: 100px 100px;
+}
+
+.wild-west-scene__vignette {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    circle at center,
+    transparent 0%,
+    transparent 25%,
+    rgba(0, 0, 0, 0.2) 50%,
+    rgba(0, 0, 0, 0.5) 75%,
+    rgba(0, 0, 0, 0.7) 100%
+  );
+}
+
+.wild-west-scene__center-focus {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 248, 220, 0.3) 0%,
+    rgba(255, 248, 220, 0.1) 50%,
+    transparent 70%
+  );
+  border-radius: 50%;
+  box-shadow: 0 0 100px 50px rgba(255, 248, 220, 0.1);
+}
+
+.wild-west-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 15px 30px;
+  font-size: 24px;
+  color: #f1dabb;
+  background: linear-gradient(45deg, #8b4513, #a0522d);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: bold;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow:
+    0 10px 20px rgba(0, 0, 0, 0.3),
+    inset 0 -5px 10px rgba(0, 0, 0, 0.2);
+}
+
+.wild-west-button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  opacity: 0.3;
+}
+
+.wild-west-button:hover {
+  transform: translate(-50%, -55%) scale(1.05);
+  box-shadow:
+    0 15px 30px rgba(0, 0, 0, 0.4),
+    inset 0 -5px 10px rgba(0, 0, 0, 0.2);
+}
+
+.wild-west-button:active {
+  transform: translate(-50%, -48%) scale(0.95);
+  box-shadow:
+    0 5px 10px rgba(0, 0, 0, 0.3),
+    inset 0 -3px 5px rgba(0, 0, 0, 0.2);
+}
+
+.wild-west-button__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wild-west-button__icon {
+  width: 30px;
+  height: 30px;
+  margin-right: 10px;
+  fill: #f1dabb;
+  transition: transform 0.3s ease;
+}
+
+.wild-west-button:hover .wild-west-button__icon {
+  transform: rotate(360deg) scale(1.2);
+}
+
+.wild-west-button::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  background-size: 200% 100%;
+  animation: wild-west-button-shine 3s linear infinite;
+}
+
+@keyframes wild-west-button-shine {
+  0% {
+    background-position: 200% 50%;
+  }
+  100% {
+    background-position: -200% 50%;
+  }
+}
