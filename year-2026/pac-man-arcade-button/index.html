@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="frontendfocus.css">
+    <title>Interactive Pac-Man Arcade Button</title>
+</head>
+<body>
+    <arcade-machine>
+    <arcade-machine-title></arcade-machine-title>
+    <label>
+        <arcade-button style="--button-label: 'Start'">
+        <input type="checkbox" id="input">
+        <arcade-button-text></arcade-button-text>
+        <ghost class="clyde"></ghost>
+        <pacman></pacman>
+        <dots></dots>
+        <dots-v></dots-v>
+        <walls></walls>
+        </arcade-button>
+    </label>
+    </arcade-machine>
+    <div class="ghosts-bar">
+    <div class="ghosts">
+        <ghost class="blinky"></ghost>
+        <ghost class="clyde"></ghost>
+        <ghost class="inky"></ghost>
+        <ghost class="pinky"></ghost>
+        <ghost class="dizzied"></ghost>
+    </div>
+    </div>
+</body>
+</html>

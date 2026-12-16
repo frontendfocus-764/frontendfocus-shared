@@ -1,0 +1,820 @@
+:root {
+  --surface: #271c22;
+  --primary: #ffd600;
+  --secondary: #99cfd4;
+  --secondary-variant: #4a46ba;
+  --tertiary: #d52b5d;
+  --tertiary-variant: #4a2832;
+
+  --dot: #d0abb8;
+  --ghost-1: #d0abb8;
+  --ghost-2: #dda445;
+  --ghost-3: #99cfd4;
+  --ghost-4: #e0161a;
+  --ghost-variant: #4a46ba;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 100vw;
+  height: 100vh;
+  display: grid;
+  margin: 0;
+  place-items: center;
+  font-family: "Road Rage", "Helvetica Neue", system-ui;
+  background-color: var(--surface);
+  color: var(--primary);
+  overflow: hidden;
+}
+
+body::after {
+  content: "";
+  position: absolute;
+  background: url(https://assets.codepen.io/907471/noise.svg);
+  mix-blend-mode: overlay;
+  inset: 0;
+  pointer-events: none;
+  filter: invert(1) brightness(2);
+  z-index: 10;
+}
+
+arcade-machine {
+  display: grid;
+  place-items: center;
+  border-bottom-left-radius: 10rem;
+  border-bottom-right-radius: 10rem;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(to bottom, #ab1740, #cb2057);
+  position: relative;
+}
+
+arcade-machine::before {
+  content: "";
+  background: linear-gradient(to bottom, #dc3362, #cb2057);
+  box-shadow:
+    -0.0825rem 0.1rem 1rem 0.0625rem rgba(70, 8, 17, 0.4),
+    -0.0625rem 0.1rem 0 rgba(131, 30, 61, 0.34),
+    0.0625rem 0.1rem 0 rgba(131, 30, 61, 0.34);
+  position: absolute;
+  border-bottom-left-radius: inherit;
+  border-bottom-right-radius: inherit;
+  top: 0;
+  left: 2rem;
+  right: 2rem;
+  bottom: 1.5rem;
+}
+
+arcade-machine::after {
+  content: "";
+  background: linear-gradient(to bottom, #dc3362, #cb2057);
+  box-shadow:
+    -0.0625rem 1rem 0.4rem #cb2057,
+    0.0625rem 1rem 0.4rem #cb2057;
+  position: absolute;
+  border-bottom-left-radius: inherit;
+  border-bottom-right-radius: inherit;
+  top: 50%;
+  left: 2rem;
+  right: 2rem;
+  bottom: 1.5rem;
+}
+
+arcade-machine-title {
+  display: flex;
+  aspect-ratio: 4.8 / 20;
+  height: min(20rem, 35vh);
+  border-bottom-left-radius: 10rem;
+  border-bottom-right-radius: 10rem;
+  position: absolute;
+  left: 4rem;
+  top: 0;
+  background:
+    url(https://assets.codepen.io/907471/arcade-button-title.svg) center center
+      no-repeat,
+    linear-gradient(to bottom, #cd1e4f, #c0134b 20%);
+  background-size: contain;
+  padding: 0.5rem;
+  background-origin: content-box;
+  box-shadow:
+    inset -0.0625rem 0 0 rgba(131, 30, 61, 0.34),
+    inset 0.0625rem 0 0 rgba(131, 30, 61, 0.34),
+    inset 0 -0.2rem 0.8rem rgba(0, 0, 0, 0.15);
+}
+
+arcade-button {
+  z-index: 1111111;
+  display: flex;
+  align-items: center;
+  color: var(--primary);
+  border-radius: 10rem;
+  width: 20rem;
+  height: 7rem;
+  position: relative;
+  overflow: hidden;
+  animation: progress 2s linear infinite;
+  transition: border 0.3s linear;
+  --border-color: var(--secondary);
+  border: 0.375rem solid var(--border-color);
+  text-transform: uppercase;
+  background: var(--surface);
+  box-shadow:
+    -0.0625rem -0.0625rem 0.125rem rgba(255, 255, 255, 0.25),
+    -0.125rem -0.125rem 0.8125rem rgba(231, 135, 164, 0.15),
+    -0.25rem -0.25rem 1.1875rem 0.3125rem #dd6589,
+    0.25rem 0.25rem 0.1875rem #7e233e,
+    0.25rem 0.25rem 1.5rem 0.4375rem #951d41;
+}
+
+@media (hover) {
+  arcade-button:hover {
+    border-color: var(--tertiary);
+    border-width: 0.75rem;
+    cursor: pointer;
+  }
+  arcade-button:hover::after,
+  arcade-button:hover walls,
+  arcade-button:hover dots,
+  arcade-button:hover dots-v {
+    margin: -0.375rem;
+  }
+}
+
+arcade-button:active {
+  border-color: var(--tertiary-variant);
+  border-width: 0.5rem;
+  cursor: pointer;
+}
+
+arcade-button:active::after {
+  margin: -0.125rem;
+}
+
+arcade-button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  animation: content-placeholder-animation
+    var(--content-placeholder-animation-duration, 1.5s) ease 2 forwards;
+  background: transparent
+    linear-gradient(
+      to right,
+      transparent 0,
+      transparent calc(10% - 6.25rem),
+      color-mix(in srgb, var(--tertiary-variant), transparent 15%) 50%,
+      transparent calc(50% + 6.25rem),
+      transparent 100%
+    )
+    center left;
+  background-size: 100% 100%;
+}
+
+arcade-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(transparent 40%, var(--surface)) repeat;
+  z-index: 120;
+  background-size: 0.25rem 0.25rem;
+  transition: margin 0.3s linear;
+}
+
+arcade-button input {
+  display: none;
+  z-index: 111;
+}
+
+arcade-button input:not(:checked) ~ *:not(arcade-button-text):not(.audio) {
+  display: none;
+  transition: all 0.3s ease;
+  opacity: 1;
+}
+
+arcade-button input:not(:checked) ~ arcade-button-text {
+  animation: none;
+}
+
+arcade-button input:not(:checked) ~ arcade-button-text::after {
+  content: var(--button-label);
+}
+
+arcade-button input:not(:checked) ~ walls {
+  opacity: 0;
+}
+
+arcade-button input:checked ~ .audio {
+  display: block !important;
+}
+
+arcade-button-text {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+  letter-spacing: 0.5rem;
+  animation: label 5s linear infinite;
+}
+
+arcade-button-text::after {
+  content: "Loading";
+}
+
+@keyframes content-placeholder-animation {
+  from {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+  50% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+
+@keyframes label {
+  from,
+  66% {
+    opacity: 0;
+    transform: translateY(0.26rem);
+  }
+  69% {
+    transform: translateY(0);
+    opacity: 0.1;
+  }
+  71%,
+  76%,
+  82%,
+  90% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  74%,
+  78% {
+    opacity: 0.2;
+  }
+  93%,
+  to {
+    opacity: 0;
+    transform: translateY(0.26rem);
+  }
+}
+
+@property --ghost-eye-size {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+ghost {
+  --ghost-eye-size: 1;
+  --ghost-chomp-color: transparent;
+  display: grid;
+  background:
+    radial-gradient(
+      calc(0.45rem * var(--ghost-eye-size))
+        calc(0.45rem * var(--ghost-eye-size)) at 0.85rem 1rem,
+      var(--eye-color, var(--ghost-variant)) 50%,
+      transparent 50%
+    ),
+    radial-gradient(
+      calc(0.45rem * var(--ghost-eye-size))
+        calc(0.45rem * var(--ghost-eye-size)) at 1.75rem 1rem,
+      var(--eye-color, var(--ghost-variant)) 50%,
+      transparent 50%
+    ),
+    radial-gradient(
+      calc(0.6rem * var(--ghost-eye-size)) calc(0.75rem * var(--ghost-eye-size))
+        at 0.75rem 1rem,
+      white 50%,
+      transparent 50%
+    ),
+    radial-gradient(
+      calc(0.6rem * var(--ghost-eye-size)) calc(0.75rem * var(--ghost-eye-size))
+        at 1.6rem 1rem,
+      white 50%,
+      transparent 50%
+    ),
+    var(--ghost-color);
+  clip-path: polygon(
+    0% 100%,
+    0% 0%,
+    100% 0%,
+    99% 100%,
+    77% 86%,
+    58% 100%,
+    42% 84%,
+    27% 100%,
+    15% 84%
+  );
+  animation:
+    ghost-body 0.3s ease infinite,
+    ghost-move 5s linear infinite;
+  border-top-left-radius: 50%;
+  border-top-right-radius: 50%;
+  width: 2rem;
+  height: 2.4rem;
+  margin-top: 0.35rem;
+  left: 1rem;
+  z-index: 8;
+  place-items: center;
+}
+
+ghost::after {
+  content: "";
+  background: var(--ghost-chomp-color, white);
+  height: 0.4rem;
+  width: 1.25rem;
+  transform: translate(0.25rem, 0.5rem);
+  clip-path: polygon(
+    0% 77%,
+    24% 7%,
+    45% 47%,
+    63% 0%,
+    77% 45%,
+    94% 2%,
+    80% 76%,
+    63% 30%,
+    46% 90%,
+    25% 39%
+  );
+  animation: ghost-chomp 0.3s ease infinite;
+}
+
+ghost.pinky {
+  --ghost-color: var(--ghost-color-variant, var(--ghost-1));
+}
+
+ghost.clyde {
+  --ghost-color: var(--ghost-color-variant, var(--ghost-2));
+}
+
+ghost.inky {
+  --ghost-color: var(--ghost-color-variant, var(--ghost-3));
+}
+
+ghost.blinky {
+  --ghost-color: var(--ghost-color-variant, var(--ghost-4));
+}
+
+ghost.dizzied {
+  --ghost-color: var(--ghost-variant);
+  --ghost-color-variant: var(--ghost-variant);
+  --ghost-eye-size: 0.5;
+  --ghost-eye-color: transparent;
+  --ghost-chomp-color: white;
+}
+
+@keyframes ghost-body {
+  0%,
+  100% {
+    clip-path: polygon(
+      0% 100%,
+      0% 0%,
+      100% 0%,
+      100% 100%,
+      90.56% 90.56%,
+      82.44% 73.62%,
+      75.44% 90.56%,
+      65.13% 100%,
+      56.49% 90.56%,
+      47.44% 73.62%,
+      42.25% 91.5%,
+      31.22% 100%,
+      21.24% 92.09%,
+      15% 73.62%,
+      8.5% 91.5%
+    );
+  }
+  50% {
+    clip-path: polygon(
+      0% 75.25%,
+      0% 0%,
+      100% 0%,
+      100% 75.25%,
+      90.56% 90.56%,
+      83.3% 100%,
+      75.44% 90.56%,
+      65.96% 73.58%,
+      56.49% 90.56%,
+      49.96% 100%,
+      42.25% 91.5%,
+      31.23% 73.58%,
+      21.24% 92.09%,
+      14.98% 100%,
+      8.5% 91.5%
+    );
+  }
+}
+
+@keyframes ghost-chomp {
+  0%,
+  100% {
+    clip-path: polygon(
+      0% 77%,
+      24% 7%,
+      45% 47%,
+      63% 0%,
+      77% 45%,
+      94% 2%,
+      80% 76%,
+      63% 30%,
+      46% 90%,
+      25% 39%
+    );
+  }
+  50% {
+    clip-path: polygon(
+      0 5%,
+      22% 64%,
+      44% 5%,
+      61% 70%,
+      77% 6%,
+      99% 76%,
+      79% 33%,
+      61% 91%,
+      44% 37%,
+      21% 95%
+    );
+  }
+}
+
+@keyframes ghost-move {
+  0% {
+    transform: translateX(-15rem);
+    --ghost-eye-size: 1;
+    --ghost-chomp-color: transparent;
+  }
+  49.99% {
+    transform: translateX(5rem);
+    --ghost-eye-size: 1;
+    --ghost-chomp-color: transparent;
+    --ghost-color-variant: unset;
+    --ghost-eye-color: unset;
+  }
+  50% {
+    transform: translateX(7rem) scaleX(-1);
+    --ghost-color-variant: var(--ghost-variant);
+    --ghost-eye-size: 0.5;
+    --ghost-eye-color: transparent;
+    --ghost-chomp-color: white;
+  }
+  60% {
+    transform: translateX(2rem) scaleX(-1);
+  }
+  100% {
+    transform: translateX(-15rem) scaleX(-1);
+  }
+}
+
+.ghosts-bar {
+  position: absolute;
+  left: 0;
+  bottom: 6rem;
+  right: 0;
+  display: grid;
+  place-items: center;
+}
+
+.ghosts {
+  background: var(--surface);
+  bottom: 4rem;
+  display: flex;
+  gap: 1rem;
+  border-radius: 2rem;
+  padding: 1rem;
+  opacity: 0;
+  animation: fadeIn 0.35s 4s ease-in forwards;
+  transform: scale(0.5);
+}
+
+.ghosts ghost {
+  position: relative;
+  left: unset;
+  top: unset;
+  animation: ghost-body 0.3s ease infinite;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(1rem) scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(0.5);
+  }
+}
+
+@property --pacman-chomp-deg {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+
+pacman {
+  --pacman-chomp-deg: 42deg;
+  display: block;
+  width: 2.5rem;
+  margin-top: 0.2rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  position: relative;
+  animation:
+    pacman-chomp 0.6s linear infinite,
+    pacman-move 5s linear infinite;
+  z-index: 10;
+}
+
+pacman::before {
+  content: "";
+  background-color: var(--primary);
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1.25rem;
+  border-top-left-radius: 10rem;
+  border-top-right-radius: 10rem;
+  transform: rotate(calc(-1 * var(--pacman-chomp-deg)));
+  transform-origin: bottom;
+}
+
+pacman::after {
+  content: "";
+  background-color: var(--primary);
+  position: absolute;
+  top: 1.25rem;
+  left: 0;
+  right: 0;
+  height: 1.25rem;
+  border-bottom-left-radius: 10rem;
+  border-bottom-right-radius: 10rem;
+  transform: rotate(var(--pacman-chomp-deg));
+  transform-origin: top;
+}
+
+@keyframes pacman-chomp {
+  0%,
+  100% {
+    --pacman-chomp-deg: 0deg;
+  }
+  50% {
+    --pacman-chomp-deg: 70deg;
+  }
+}
+
+@keyframes pacman-move {
+  0% {
+    transform: translateX(-10rem);
+  }
+  49.99% {
+    transform: translateX(10rem);
+  }
+  50% {
+    transform: translateX(10rem) scaleX(-1);
+  }
+  60% {
+    transform: translateX(4rem) scaleX(-1);
+  }
+  100% {
+    transform: translateX(-10rem) scaleX(-1);
+  }
+}
+
+dots {
+  --target-x-position: 70%;
+  display: block;
+  position: absolute;
+  height: 1.5rem;
+  left: 0;
+  min-width: 100%;
+  background:
+    radial-gradient(
+        0.35rem 0.35rem at 2.42rem 50%,
+        var(--dot) 50%,
+        transparent 50%
+      )
+      no-repeat,
+    radial-gradient(
+        0.35rem 0.35rem at 4.84rem 50%,
+        var(--dot) 50%,
+        transparent 50%
+      )
+      no-repeat,
+    radial-gradient(
+        0.35rem 0.35rem at 7.26rem 50%,
+        var(--dot) 50%,
+        transparent 50%
+      )
+      no-repeat,
+    radial-gradient(
+        0.35rem 0.35rem at 9.68rem 50%,
+        var(--dot) 50%,
+        transparent 50%
+      )
+      no-repeat,
+    radial-gradient(
+        1.5rem 1.5rem at 12.1rem 50%,
+        var(--dot) 50%,
+        transparent 50%
+      )
+      no-repeat,
+    radial-gradient(
+        0.35rem 0.35rem at 14.52rem 50%,
+        var(--dot) 50%,
+        transparent 50%
+      )
+      no-repeat,
+    radial-gradient(
+        0.35rem 0.35rem at 16.94rem 50%,
+        var(--dot) 50%,
+        transparent 50%
+      )
+      no-repeat,
+    radial-gradient(
+        0.35rem 0.35rem at 19.36rem 50%,
+        var(--dot) 50%,
+        transparent 50%
+      )
+      no-repeat;
+  animation: dots 5s linear infinite;
+  transition: margin 0.3s linear;
+}
+
+dots-v {
+  display: block;
+  position: absolute;
+  height: 5rem;
+  width: 100%;
+  left: 0;
+  background:
+    radial-gradient(
+        0.35rem 0.35rem at 12.1rem 0.7rem,
+        var(--dot) 50%,
+        transparent 50%
+      )
+      no-repeat,
+    radial-gradient(
+        0.35rem 0.35rem at 12.1rem 4.4rem,
+        var(--dot) 50%,
+        transparent 50%
+      )
+      no-repeat;
+  transition: margin 0.3s linear;
+}
+
+@keyframes dots {
+  0%,
+  20% {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+  50%,
+  95% {
+    clip-path: polygon(
+      var(--target-x-position) 0,
+      100% 0,
+      100% 100%,
+      var(--target-x-position) 100%
+    );
+  }
+  98% {
+    opacity: 1;
+  }
+  99% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+
+walls {
+  display: flex;
+  position: absolute;
+  background:
+    radial-gradient(
+        1rem at -9.25rem 0.5rem,
+        var(--surface) 0.5rem,
+        transparent 0.5rem
+      )
+      no-repeat center center / 100% 100%,
+    radial-gradient(
+        1rem at 9.25rem 0.5rem,
+        var(--surface) 0.5rem,
+        transparent 0.5rem
+      )
+      no-repeat center center / 100% 100%,
+    linear-gradient(45deg, var(--surface), var(--surface)) no-repeat -9.25rem
+      0rem / 18.5rem 1rem,
+    radial-gradient(
+        1.5rem at -9.5rem 0.5rem,
+        var(--secondary-variant) 0.75rem,
+        transparent 0.75rem
+      )
+      no-repeat center center / 100% 100%,
+    radial-gradient(
+        1.5rem at 9.5rem 0.5rem,
+        var(--secondary-variant) 0.75rem,
+        transparent 0.75rem
+      )
+      no-repeat center center / 100% 100%,
+    linear-gradient(45deg, var(--secondary-variant), var(--secondary-variant))
+      no-repeat -9.5rem -0.25rem / 19rem 1.5rem,
+    radial-gradient(
+        1rem at 14.75rem 0.5rem,
+        var(--surface) 0.5rem,
+        transparent 0.5rem
+      )
+      no-repeat center center / 100% 100%,
+    radial-gradient(
+        1rem at 33.25rem 0.5rem,
+        var(--surface) 0.5rem,
+        transparent 0.5rem
+      )
+      no-repeat center center / 100% 100%,
+    linear-gradient(45deg, var(--surface), var(--surface)) no-repeat 14.75rem
+      0rem / 18.5rem 1rem,
+    radial-gradient(
+        1.5rem at 14.5rem 0.5rem,
+        var(--secondary-variant) 0.75rem,
+        transparent 0.75rem
+      )
+      no-repeat center center / 100% 100%,
+    radial-gradient(
+        1.5rem at 33.5rem 0.5rem,
+        var(--secondary-variant) 0.75rem,
+        transparent 0.75rem
+      )
+      no-repeat center center / 100% 100%,
+    linear-gradient(45deg, var(--secondary-variant), var(--secondary-variant))
+      no-repeat 14.5rem -0.25rem / 19rem 1.5rem,
+    radial-gradient(
+        1rem at -9.25rem 5.7rem,
+        var(--surface) 0.5rem,
+        transparent 0.5rem
+      )
+      no-repeat center center / 100% 100%,
+    radial-gradient(
+        1rem at 9.25rem 5.7rem,
+        var(--surface) 0.5rem,
+        transparent 0.5rem
+      )
+      no-repeat center center / 100% 100%,
+    linear-gradient(45deg, var(--surface), var(--surface)) no-repeat -9.25rem
+      5.2rem / 18.5rem 1rem,
+    radial-gradient(
+        1.5rem at -9.5rem 5.7rem,
+        var(--secondary-variant) 0.75rem,
+        transparent 0.75rem
+      )
+      no-repeat center center / 100% 100%,
+    radial-gradient(
+        1.5rem at 9.5rem 5.7rem,
+        var(--secondary-variant) 0.75rem,
+        transparent 0.75rem
+      )
+      no-repeat center center / 100% 100%,
+    linear-gradient(45deg, var(--secondary-variant), var(--secondary-variant))
+      no-repeat -9.5rem 4.95rem / 19rem 1.5rem,
+    radial-gradient(
+        1rem at 14.75rem 5.7rem,
+        var(--surface) 0.5rem,
+        transparent 0.5rem
+      )
+      no-repeat center center / 100% 100%,
+    radial-gradient(
+        1rem at 33.25rem 5.7rem,
+        var(--surface) 0.5rem,
+        transparent 0.5rem
+      )
+      no-repeat center center / 100% 100%,
+    linear-gradient(45deg, var(--surface), var(--surface)) no-repeat 14.75rem
+      5.2rem / 18.5rem 1rem,
+    radial-gradient(
+        1.5rem at 14.5rem 5.7rem,
+        var(--secondary-variant) 0.75rem,
+        transparent 0.75rem
+      )
+      no-repeat center center / 100% 100%,
+    radial-gradient(
+        1.5rem at 33.5rem 5.7rem,
+        var(--secondary-variant) 0.75rem,
+        transparent 0.75rem
+      )
+      no-repeat center center / 100% 100%,
+    linear-gradient(45deg, var(--secondary-variant), var(--secondary-variant))
+      no-repeat 14.5rem 4.95rem / 19rem 1.5rem;
+  width: 20rem;
+  height: 6rem;
+  transition:
+    margin 0.3s linear,
+    opacity 0.3s linear;
+  opacity: 1;
+}
