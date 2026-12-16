@@ -1,0 +1,487 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Dancing+Script:wght@500;700&display=swap");
+
+/* ------------------------------------------------------------
+   Registered properties: a random() value stored in one of these
+   is computed ONCE per element and inherited. That's what lets a
+   single roll on .scene drive the word, its meaning and its image.
+   ------------------------------------------------------------ */
+@property --pick {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --kx {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 50%;
+}
+@property --ky {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 50%;
+}
+@property --kz {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1.12;
+}
+
+@property --sx {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --sy {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --sr {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@property --sb {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 6px;
+}
+@property --sd {
+  syntax: "<time>";
+  inherits: false;
+  initial-value: 0s;
+}
+
+@property --fx {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0.5;
+}
+@property --fs {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0.5;
+}
+@property --fd {
+  syntax: "<time>";
+  inherits: false;
+  initial-value: 20s;
+}
+@property --fo {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+:root {
+  --night: #0d0f1f;
+  --ink: #f5f1ea;
+  --wallpaper: url("https://assets.codepen.io/11990995/Gloaming-Meadow-Path.png");
+  /* rows sit 400vh apart, beyond the browser's lazy-load margin,
+     so only the drawn image is ever fetched */
+  --gap: 400vh;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--night);
+  color: var(--ink);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  overflow: hidden;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 1px solid rgb(245 241 234 / 0.7);
+  outline-offset: 6px;
+}
+
+.stage {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+/* ------------------------------------------------------------
+   Intro
+   ------------------------------------------------------------ */
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: -4%;
+  background: var(--wallpaper) center / cover no-repeat;
+  animation: breathe 24s ease-in-out infinite alternate;
+  transition:
+    opacity 1.4s ease,
+    filter 1.4s ease;
+}
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgb(13 15 31 / 0.15),
+    rgb(13 15 31 / 0.75) 85%
+  );
+  pointer-events: none;
+}
+
+@keyframes breathe {
+  from {
+    scale: 1;
+    translate: -1% 0;
+  }
+  to {
+    scale: 1.06;
+    translate: 1% -1%;
+  }
+}
+
+.intro {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: 2.2rem;
+  padding: 1.5rem;
+  transition:
+    opacity 1s ease,
+    translate 1s ease;
+}
+
+h1 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(2.3rem, 5.5vw, 4.4rem);
+  line-height: 1.15;
+  text-shadow: 0 2px 30px rgb(0 0 0 / 0.45);
+}
+
+h1 span {
+  font-size: 0.78em;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.draw {
+  background: rgb(245 241 234 / 0.08);
+  border: 1px solid rgb(245 241 234 / 0.35);
+  border-radius: 999px;
+  padding: 0.7em 2.1em 0.8em;
+  font-size: 1.15rem;
+  font-style: italic;
+  letter-spacing: 0.08em;
+  backdrop-filter: blur(6px);
+  transition:
+    background 0.4s ease,
+    border-color 0.4s ease;
+}
+.draw:hover {
+  background: rgb(245 241 234 / 0.18);
+  border-color: rgb(245 241 234 / 0.7);
+}
+
+.hint {
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  opacity: 0.55;
+}
+.hint code {
+  font-family: inherit;
+  font-style: italic;
+}
+
+/* drifting letters */
+.drift {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  transition: opacity 1s ease;
+}
+.drift span {
+  position: absolute;
+  left: calc(var(--fx) * 100%);
+  bottom: -2em;
+  font-size: calc(1rem + var(--fs) * 2.4rem);
+  font-style: italic;
+  opacity: 0;
+  filter: blur(calc((1 - var(--fs)) * 2px));
+  animation: rise var(--fd) linear calc(var(--fd) * var(--fo) * -1) infinite;
+}
+@keyframes rise {
+  0% {
+    translate: 0 0;
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.22;
+  }
+  85% {
+    opacity: 0.12;
+  }
+  100% {
+    translate: 0 -112vh;
+    opacity: 0;
+    rotate: 20deg;
+  }
+}
+
+/* intro steps back while a word is on screen */
+body.reading .intro {
+  opacity: 0;
+  translate: 0 -1rem;
+  pointer-events: none;
+}
+body.reading .drift {
+  opacity: 0;
+}
+body.reading .stage::before {
+  opacity: 0.25;
+  filter: blur(8px);
+}
+
+/* ------------------------------------------------------------
+   A drawn word
+   ------------------------------------------------------------ */
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+}
+
+/* the image reel: every image waits 400vh from the next; --pick
+   slides the chosen one into frame */
+.reel {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.track {
+  position: absolute;
+  inset: 0;
+  translate: 0 calc(var(--pick) * var(--gap) * -1);
+}
+.shot {
+  position: absolute;
+  left: 0;
+  top: calc(var(--i) * var(--gap));
+  width: 100%;
+  height: 100vh;
+  object-fit: cover;
+  transform-origin: var(--kx) var(--ky);
+  animation:
+    develop 2.4s ease 1.3s both,
+    kenburns 22s cubic-bezier(0.2, 0.6, 0.3, 1) 1.3s both;
+}
+@keyframes develop {
+  from {
+    opacity: 0;
+    filter: blur(14px) saturate(0.4);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0) saturate(1);
+  }
+}
+@keyframes kenburns {
+  from {
+    scale: var(--kz);
+  }
+  to {
+    scale: 1;
+  }
+}
+
+.veil {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 60% 45% at 50% 50%,
+      rgb(10 10 20 / 0.5),
+      transparent 75%
+    ),
+    linear-gradient(to top, rgb(10 10 20 / 0.55), transparent 40%);
+  animation: fade 2s ease 1.3s both;
+}
+
+/* every entry is stacked in the same spot; only the one whose
+   index matches --pick is opaque */
+.entries {
+  position: relative;
+  display: grid;
+}
+.entry {
+  grid-area: 1 / 1;
+  display: grid;
+  justify-items: center;
+  gap: 1.1rem;
+  padding: 1.5rem;
+  opacity: max(0, 1 - abs(var(--pick) - var(--i)));
+  pointer-events: none;
+}
+
+.word {
+  font-weight: 500;
+  font-size: clamp(2.6rem, 8.5vw, 6.5rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  text-shadow: 0 2px 40px rgb(0 0 0 / 0.5);
+}
+
+/* each letter starts somewhere random and gathers into the word */
+.ch {
+  display: inline-block;
+  animation: gather 1.8s cubic-bezier(0.16, 0.84, 0.3, 1) var(--sd) both;
+}
+@keyframes gather {
+  0% {
+    translate: var(--sx) var(--sy);
+    rotate: var(--sr);
+    opacity: 0;
+    filter: blur(var(--sb));
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    translate: 0 0;
+    rotate: 0deg;
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+.meaning {
+  max-width: 30ch;
+  font-size: clamp(1.15rem, 2.4vw, 1.6rem);
+  font-style: italic;
+  line-height: 1.45;
+  text-wrap: balance;
+  text-shadow: 0 1px 18px rgb(0 0 0 / 0.7);
+  animation: rise-in 1.6s ease 2.4s both;
+}
+
+.actions {
+  position: absolute;
+  bottom: 8vh;
+  display: flex;
+  gap: 2.5rem;
+  animation: fade 1.2s ease 3.2s both;
+}
+.actions button {
+  background: none;
+  border: 0;
+  padding: 0.4rem 0.2rem;
+  font-size: 1rem;
+  font-style: italic;
+  letter-spacing: 0.14em;
+  opacity: 0.6;
+  border-bottom: 1px solid transparent;
+  transition:
+    opacity 0.4s ease,
+    border-color 0.4s ease;
+}
+.actions button:hover {
+  opacity: 1;
+  border-color: rgb(245 241 234 / 0.5);
+}
+.actions button:first-child {
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  padding: 0.4rem 1.2rem;
+  opacity: 1;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 0.5rem;
+  }
+}
+
+.scene.leaving {
+  animation: leave 0.8s ease forwards;
+}
+@keyframes leave {
+  to {
+    opacity: 0;
+  }
+}
+
+/* ------------------------------------------------------------
+   random(): the draw, the scatter, the drift
+   ------------------------------------------------------------ */
+@supports (order: random(1, 2)) {
+  .scene {
+    /* step 1 → a whole number: which word tonight */
+    --pick: random(0, var(--last), 1);
+    --kx: random(20%, 80%);
+    --ky: random(25%, 75%);
+    --kz: random(1.08, 1.22);
+  }
+  .ch {
+    --sx: random(-48vw, 48vw);
+    --sy: random(-44vh, 44vh);
+    --sr: random(-220deg, 220deg);
+    --sb: random(2px, 12px);
+    --sd: random(0s, 0.8s);
+  }
+  .drift span {
+    --fx: random(0, 1);
+    --fs: random(0, 1);
+    --fd: random(16s, 34s);
+    --fo: random(0, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage::before,
+  .drift span {
+    animation: none;
+  }
+  .drift {
+    display: none;
+  }
+  .ch {
+    animation-duration: 0.01s;
+    animation-delay: 0s;
+  }
+  .shot {
+    animation: develop 0.6s ease both;
+  }
+  .meaning,
+  .actions,
+  .veil {
+    animation-delay: 0.3s;
+    animation-duration: 0.4s;
+  }
+}

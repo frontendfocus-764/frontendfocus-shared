@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="frontendfocus.css">
+    <title>Random Word Reveal Animation | HTML, CSS & JavaScript</title>
+</head>
+<body>
+    <main class="stage">
+    <!-- faint letters drifting behind the title -->
+    <div class="drift" id="drift" aria-hidden="true"></div>
+
+    <section class="intro" id="intro">
+        <h1>Where Words Breathe<br><span>and Worlds Unfold</span></h1>
+        <button class="draw" id="draw" type="button">draw a word</button>
+        <p class="hint">one of <span id="count">27</span>, chosen by CSS <code>random()</code></p>
+    </section>
+
+    <!-- each drawn word is mounted here as brand-new elements -->
+    <div id="mount"></div>
+    </main>
+    <script src="frontendfocus.js"></script>
+</body>
+</html>
