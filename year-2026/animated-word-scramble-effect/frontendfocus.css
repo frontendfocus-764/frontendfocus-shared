@@ -1,0 +1,186 @@
+body {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+}
+.wojm-anagram-box {
+  background: radial-gradient(circle at top, #3b1706 0%, #1a0802 100%);
+  border: 2px solid #d4af37;
+  border-radius: 12px;
+  padding: 30px 20px;
+  max-width: 480px;
+  max-height: fit-content;
+  margin: 20px auto;
+  text-align: center;
+  box-shadow:
+    0 0 20px rgba(255, 102, 0, 0.4),
+    inset 0 0 15px rgba(212, 175, 55, 0.2);
+  font-family: "Georgia", serif;
+  overflow: hidden;
+}
+
+/* Hide the functional checkbox */
+#wojm-shuffle-toggle {
+  display: none;
+}
+
+/* Word Stage */
+.wojm-word-stage {
+  position: relative;
+  height: 55px;
+  width: 345px; /* 15 slots * 23px */
+  margin: 0 auto 25px auto;
+  transition: transform 3.5s ease;
+}
+
+/* Individual Letter Styling - Slower 3.5s Transition */
+.wojm-letter {
+  position: absolute;
+  top: 0;
+  width: 23px;
+  font-size: 27px;
+  font-weight: bold;
+  color: #ffdf73;
+  text-shadow:
+    0 0 8px #ff6a00,
+    0 0 16px #ff2a00;
+  transition:
+    transform 3.5s cubic-bezier(0.25, 1, 0.5, 1),
+    color 2.5s ease;
+  user-select: none;
+}
+
+/* Initial Positions: "Liana Thistle" (Centered in the 15-slot stage) */
+.l-0 {
+  left: 23px;
+} /* L */
+.l-1 {
+  left: 46px;
+} /* i */
+.l-2 {
+  left: 69px;
+} /* a */
+.l-3 {
+  left: 92px;
+} /* n */
+.l-4 {
+  left: 115px;
+} /* a */
+.l-5 {
+  left: 138px;
+} /* [space 1] */
+.l-6 {
+  left: 161px;
+} /* T */
+.l-7 {
+  left: 184px;
+} /* h */
+.l-8 {
+  left: 207px;
+} /* i */
+.l-9 {
+  left: 230px;
+} /* s */
+.l-10 {
+  left: 253px;
+} /* t */
+.l-11 {
+  left: 276px;
+} /* l */
+.l-12 {
+  left: 299px;
+} /* e */
+.l-13 {
+  left: 322px;
+} /* [space 2] */
+.l-14 {
+  left: 345px;
+} /* [space 3] */
+
+/* Shuffled Positions: "in alL This tea" (Slots 0 to 14) */
+#wojm-shuffle-toggle:checked ~ .wojm-word-stage .l-1 {
+  transform: translate(-46px, 0) rotate(360deg);
+  color: #ff9d00;
+} /* i -> slot 0 (0px) */
+#wojm-shuffle-toggle:checked ~ .wojm-word-stage .l-3 {
+  transform: translate(-69px, 0) rotate(-360deg);
+  color: #ff9d00;
+} /* n -> slot 1 (23px) */
+#wojm-shuffle-toggle:checked ~ .wojm-word-stage .l-5 {
+  transform: translate(-92px, 0);
+} /* space -> slot 2 (46px) */
+#wojm-shuffle-toggle:checked ~ .wojm-word-stage .l-2 {
+  transform: translate(0px, 0) rotate(360deg);
+  color: #ff9d00;
+} /* a -> slot 3 (69px) */
+#wojm-shuffle-toggle:checked ~ .wojm-word-stage .l-11 {
+  transform: translate(-184px, 0) rotate(-360deg);
+  color: #ff9d00;
+} /* l -> slot 4 (92px) */
+#wojm-shuffle-toggle:checked ~ .wojm-word-stage .l-0 {
+  transform: translate(92px, 0) rotate(360deg);
+  color: #ff9d00;
+} /* L -> slot 5 (115px) */
+#wojm-shuffle-toggle:checked ~ .wojm-word-stage .l-13 {
+  transform: translate(-184px, 0);
+} /* space -> slot 6 (138px) */
+#wojm-shuffle-toggle:checked ~ .wojm-word-stage .l-6 {
+  transform: translate(0px, 0) rotate(-360deg);
+  color: #ff9d00;
+} /* T -> slot 7 (161px) */
+#wojm-shuffle-toggle:checked ~ .wojm-word-stage .l-7 {
+  transform: translate(0px, 0) rotate(360deg);
+  color: #ff9d00;
+} /* h -> slot 8 (184px) */
+#wojm-shuffle-toggle:checked ~ .wojm-word-stage .l-8 {
+  transform: translate(0px, 0) rotate(-360deg);
+  color: #ff9d00;
+} /* i -> slot 9 (207px) */
+#wojm-shuffle-toggle:checked ~ .wojm-word-stage .l-9 {
+  transform: translate(0px, 0) rotate(360deg);
+  color: #ff9d00;
+} /* s -> slot 10 (230px) */
+#wojm-shuffle-toggle:checked ~ .wojm-word-stage .l-14 {
+  transform: translate(-92px, 0);
+} /* space -> slot 11 (253px) */
+#wojm-shuffle-toggle:checked ~ .wojm-word-stage .l-10 {
+  transform: translate(23px, 0) rotate(-360deg);
+  color: #ff9d00;
+} /* t -> slot 12 (276px) */
+#wojm-shuffle-toggle:checked ~ .wojm-word-stage .l-12 {
+  transform: translate(0px, 0) rotate(360deg);
+  color: #ff9d00;
+} /* e -> slot 13 (299px) */
+#wojm-shuffle-toggle:checked ~ .wojm-word-stage .l-4 {
+  transform: translate(207px, 0) rotate(-360deg);
+  color: #ff9d00;
+} /* a -> slot 14 (322px) */
+
+/* Fire & Gold Button Styling */
+.wojm-shuffle-btn {
+  display: inline-block;
+  background: linear-gradient(135deg, #ff8c00 0%, #d4af37 50%, #b82900 100%);
+  color: #1a0802;
+  font-weight: bold;
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  padding: 10px 24px;
+  border-radius: 25px;
+  border: 1px solid #ffe680;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(255, 119, 0, 0.5);
+  transition: all 0.3s ease;
+}
+
+.wojm-shuffle-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 196, 0, 0.8);
+  background: linear-gradient(135deg, #ffb700 0%, #ffe066 50%, #e63900 100%);
+}
+
+.wojm-shuffle-btn:active {
+  transform: translateY(1px);
+}
