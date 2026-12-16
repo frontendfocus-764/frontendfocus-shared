@@ -1,0 +1,220 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #0b0b0b;
+    font-family: 'Arial Black', sans-serif;
+}
+
+.container {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+    padding: 20px;
+}
+
+.btn {
+    position: relative;
+    width: 220px;
+    height: 75px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.8);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.6em;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.btn span {
+    position: relative;
+    z-index: 3;
+    pointer-events: none;
+}
+
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+
+.btn-netflix {
+    color: #e50914;
+    border: 1px solid rgba(229, 9, 20, 0.3);
+}
+
+
+.btn-netflix::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: linear-gradient(to bottom, #fff, #e50914);
+    box-shadow: 0 0 15px #e50914;
+    z-index: 2;
+    transform: translateY(-10px);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+.btn-netflix::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    background: repeating-linear-gradient(
+        90deg,
+        #e50914 0px, #e50914 2px,
+        transparent 2px, transparent 6px,
+        #e50914 6px, #e50914 9px,
+        transparent 9px, transparent 15px
+    );
+    background-size: 35px 100%; 
+    opacity: 0.6;
+    transform: translateY(-100%);
+    transition: transform 0.4s ease;
+}
+
+
+.btn-netflix:hover {
+    color: #ffffff;
+    background-color: #e50914;
+    border-color: #e50914;
+    filter: drop-shadow(0 0 20px #e50914);
+}
+.btn-netflix:hover::before {
+    transform: translateY(75px);
+    transition: transform 0.5s linear;
+}
+.btn-netflix:hover::after {
+    transform: translateY(0);
+}
+
+.btn-netflix:not(:hover)::after {
+    transform: translateY(100%);
+}
+
+
+.btn-cyber {
+    color: #00f0ff;
+    border: 1px solid rgba(0, 240, 255, 0.3);
+}
+
+
+.btn-cyber::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: #00f0ff;
+    transform: skewX(-25deg);
+    transition: left 0.4s cubic-bezier(0.86, 0, 0.07, 1);
+    z-index: 1;
+}
+
+
+.btn-cyber:hover {
+    color: #000;
+    border-color: #00f0ff;
+    filter: drop-shadow(0 0 20px #00f0ff);
+}
+.btn-cyber:hover::after {
+    left: -10%;
+}
+
+.btn-cyber:active {
+    animation: cyber-glitch 0.2s infinite;
+}
+@keyframes cyber-glitch {
+    0% { transform: translate(2px, -2px); }
+    50% { transform: translate(-2px, 2px); }
+    100% { transform: translate(0); }
+}
+
+
+.btn-neon {
+    color: #ff007f;
+    border: 1px solid rgba(255, 0, 127, 0.3);
+}
+
+
+.btn-neon::before {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, #ff007f 0%, transparent 70%);
+    opacity: 0;
+    transform: scale(0);
+    transition: transform 0.5s ease, opacity 0.5s ease;
+    z-index: 1;
+}
+
+
+.btn-neon:hover {
+    color: #fff;
+    border-color: #ff007f;
+    filter: drop-shadow(0 0 15px #ff007f) drop-shadow(0 0 30px #ff007f);
+}
+.btn-neon:hover::before {
+    opacity: 0.4;
+    transform: scale(1);
+}
+
+
+.btn-matrix {
+    color: #00ff41;
+    border: 1px solid rgba(0, 255, 65, 0.3);
+}
+
+.btn-matrix::after {
+    content: '';
+    position: absolute;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, 
+        transparent, 
+        rgba(0, 255, 65, 0.1) 40%, 
+        rgba(0, 255, 65, 0.4) 90%, 
+        #fff 100%
+    );
+    background-size: 20px 100%;
+    z-index: 1;
+}
+
+.btn-matrix:hover {
+    color: #fff;
+    border-color: #00ff41;
+    text-shadow: 0 0 8px #00ff41;
+    filter: drop-shadow(0 0 15px rgba(0, 255, 65, 0.6));
+}
+.btn-matrix:hover::after {
+    animation: matrix-rain 0.8s linear infinite;
+}
+@keyframes matrix-rain {
+    0% { top: -100%; }
+    100% { top: 100%; }
+}
