@@ -1,0 +1,249 @@
+:root {
+  --ink: #000;
+  --glow: #a7ffee;
+  --gold: #ffce00;
+  --violet: #683fea;
+  color-scheme: dark;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: inherit;
+}
+
+html,
+body {
+  height: 100%;
+  background: var(--ink);
+  overflow: hidden;
+  font-family: "Courier New", Courier, monospace;
+  color: #fff;
+}
+
+.night {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at top, transparent, var(--ink)),
+    radial-gradient(
+      ellipse at bottom,
+      rgba(145, 233, 255, 0.22),
+      var(--ink) 70%
+    ),
+    #05070a;
+}
+
+canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+.film {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0.09;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.vig {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 55%,
+    rgba(0, 0, 0, 0.65)
+  );
+}
+
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12vh;
+  background: rgba(0, 0, 0, 0.92);
+  transition:
+    opacity 1.2s ease,
+    visibility 1.2s;
+}
+
+#intro.gone {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#intro-title {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: clamp(1.4rem, 5vw, 2.4rem);
+  text-shadow: 0 0 20px #fff;
+  letter-spacing: 0.08em;
+  padding: 0 1rem;
+}
+
+#intro-title span {
+  opacity: 0;
+  animation: in 1s ease forwards;
+}
+
+@keyframes in {
+  to {
+    opacity: 1;
+  }
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 15em;
+  height: 5em;
+  max-width: 80vw;
+  border: 0;
+  border-radius: 3em;
+  background: #1c1a1c;
+  color: #aaa;
+  font:
+    600 1rem "Courier New",
+    monospace;
+  cursor: pointer;
+  transition: all 0.45s ease-in-out;
+}
+
+.btn svg {
+  fill: #aaa;
+  transition: all 0.8s ease;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  color: #fff;
+  background: linear-gradient(0deg, #a47cf3, var(--violet));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -4px 0 rgba(0, 0, 0, 0.2),
+    0 0 0 4px rgba(255, 255, 255, 0.2),
+    0 0 180px #9917ff;
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.btn:hover svg,
+.btn:focus-visible svg {
+  fill: #fff;
+  transform: scale(1.2);
+}
+
+#title {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: calc(10vh + env(safe-area-inset-top, 0px));
+  z-index: 4;
+  text-align: center;
+  font-size: clamp(1.8rem, 7vw, 3.4rem);
+  letter-spacing: 0.3em;
+  text-shadow: 0 0 20px #fff;
+  pointer-events: none;
+  min-height: 1.2em;
+}
+
+#title span {
+  display: inline-block;
+  animation: resolve 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes resolve {
+  from {
+    opacity: 0;
+    filter: blur(12px);
+    transform: translateY(0.4em) scale(1.3);
+  }
+
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+#hud {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(4vh + env(safe-area-inset-bottom, 0px));
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  pointer-events: none;
+}
+
+#hint {
+  font-size: 0.85rem;
+  color: #9aa;
+  transition: opacity 1s;
+}
+
+#replay {
+  pointer-events: auto;
+  width: 9em;
+  height: 3em;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 1s,
+    all 0.45s ease-in-out;
+}
+
+#replay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+#fail {
+  position: fixed;
+  inset: 0;
+  display: none;
+  place-items: center;
+  text-align: center;
+  padding: 2rem;
+  z-index: 9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #intro-title span {
+    animation: none;
+    opacity: 1;
+  }
+
+  #title span {
+    animation: none;
+  }
+
+  .film {
+    display: none;
+  }
+}
