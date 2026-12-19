@@ -1,0 +1,191 @@
+:root {
+  --c: #1f6feb;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: system-ui, sans-serif;
+  background: #f4f5f7;
+  color: #57606a;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 140px);
+  gap: 2rem;
+}
+figure {
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: #fff;
+  border: 1px solid #e1e4e8;
+  border-radius: 8px;
+}
+.spinner {
+  position: relative;
+  width: 48px;
+  height: 48px;
+}
+/* Visually hidden text */
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* 1. Ring: one coloured border segment spins */
+.ring {
+  border: 5px solid #dbe3ee;
+  border-top-color: var(--c);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* 2. Dots: three dots drawn with box-shadow, fading in turn */
+.dots {
+  width: 10px;
+  height: 10px;
+  margin-top: 19px;
+  border-radius: 50%;
+  color: var(--c);
+  animation: dots 1s infinite linear alternate;
+}
+@keyframes dots {
+  0% {
+    box-shadow: -16px 0 currentColor, 0 0 rgba(31, 111, 235, 0.3),
+      16px 0 rgba(31, 111, 235, 0.3);
+    background: rgba(31, 111, 235, 0.3);
+  }
+  50% {
+    box-shadow: -16px 0 rgba(31, 111, 235, 0.3), 0 0 currentColor,
+      16px 0 rgba(31, 111, 235, 0.3);
+    background: currentColor;
+  }
+  100% {
+    box-shadow: -16px 0 rgba(31, 111, 235, 0.3), 0 0 rgba(31, 111, 235, 0.3),
+      16px 0 currentColor;
+    background: rgba(31, 111, 235, 0.3);
+  }
+}
+
+/* 3. Bars: middle bar plus two pseudo-element bars scale up and down */
+.bars,
+.bars::before,
+.bars::after {
+  width: 10px;
+  height: 40px;
+  background: var(--c);
+  animation: bars 0.9s ease-in-out infinite;
+}
+.bars {
+  margin: 4px auto 0;
+  animation-delay: 0.15s;
+}
+.bars::before,
+.bars::after {
+  content: "";
+  position: absolute;
+  top: 0;
+}
+.bars::before {
+  left: -16px;
+  animation-delay: 0s;
+}
+.bars::after {
+  left: 16px;
+  animation-delay: 0.3s;
+}
+@keyframes bars {
+  0%,
+  100% {
+    transform: scaleY(0.4);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+/* 4. Flip: a square flips on both axes */
+.square {
+  width: 40px;
+  height: 40px;
+  margin-top: 4px;
+  background: var(--c);
+  border-radius: 4px;
+  animation: flip 1.2s ease-in-out infinite;
+}
+@keyframes flip {
+  0% {
+    transform: perspective(120px) rotateX(0) rotateY(0);
+  }
+  50% {
+    transform: perspective(120px) rotateX(-180deg) rotateY(0);
+  }
+  100% {
+    transform: perspective(120px) rotateX(-180deg) rotateY(-180deg);
+  }
+}
+
+/* 5. Pulse: a circle grows and fades */
+.pulse {
+  background: var(--c);
+  border-radius: 50%;
+  animation: pulse 1s ease-out infinite;
+}
+@keyframes pulse {
+  from {
+    transform: scale(0);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+/* 6. Dual ring: two border segments, the inner one reversed */
+.dual {
+  border: 4px solid transparent;
+  border-top-color: var(--c);
+  border-bottom-color: var(--c);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+.dual::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 4px solid transparent;
+  border-left-color: #f0b429;
+  border-right-color: #f0b429;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite reverse;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spinner,
+  .spinner::before,
+  .spinner::after {
+    animation-duration: 3s;
+  }
+}
+@media (max-width: 520px) {
+  .grid {
+    grid-template-columns: repeat(2, 140px);
+  }
+}
