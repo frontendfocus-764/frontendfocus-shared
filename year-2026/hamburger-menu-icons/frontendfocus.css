@@ -1,0 +1,383 @@
+body {
+  margin: 0;
+  background-color: #eaeaea;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.all-btn {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, auto);
+  gap: 60px 70px;
+  justify-items: center;
+  align-items: center;
+  padding: 40px;
+}
+
+.all-btn div {
+  float: none;
+  margin-right: 0;
+}
+
+/* Menu Button 1 */
+.menu-btn-1 {
+  height: 32px;
+  width: 40px;
+  cursor: pointer;
+}
+
+.menu-btn-1 span,
+.menu-btn-1 span::before,
+.menu-btn-1 span::after {
+  background: red;
+  border-radius: 3px;
+  content: "";
+  position: absolute;
+  width: 40px;
+  height: 6px;
+  margin-top: 13px;
+  transition: 0.3s ease-in-out;
+}
+
+.menu-btn-1 span::before {
+  margin-top: -12px;
+}
+
+.menu-btn-1 span::after {
+  margin-top: 12px;
+}
+
+.menu-btn-1.active span {
+  background: transparent;
+}
+
+.menu-btn-1.active span::before {
+  margin-top: 0;
+  transform: rotate(45deg);
+}
+
+.menu-btn-1.active span::after {
+  margin-top: 0;
+  transform: rotate(-45deg);
+}
+
+/* Menu Button 2 */
+.menu-btn-2 {
+  height: 32px;
+  width: 40px;
+  cursor: pointer;
+  transition: 0.5s ease-in-out;
+}
+
+.menu-btn-2 span,
+.menu-btn-2 span::before,
+.menu-btn-2 span::after {
+  background: black;
+  content: "";
+  position: absolute;
+  width: 40px;
+  height: 6px;
+  margin-top: 13px;
+  transform: rotateY(180deg);
+  transition: 0.5s ease-in-out;
+}
+
+.menu-btn-2 span::before {
+  margin-top: -12px;
+}
+
+.menu-btn-2 span::after {
+  margin-top: 12px;
+}
+
+.menu-btn-2.active span {
+  background: transparent;
+}
+
+.menu-btn-2.active span::before {
+  margin-top: 0;
+  transform: rotate(45deg);
+}
+
+.menu-btn-2.active span::after {
+  margin-top: 0;
+  transform: rotate(-45deg);
+}
+
+.menu-btn-2.active {
+  transform: rotateY(180deg);
+}
+
+/* Menu Button 3 */
+.menu-btn-3 {
+  height: 32px;
+  width: 40px;
+  cursor: pointer;
+}
+
+.menu-btn-3 span,
+.menu-btn-3 span::before,
+.menu-btn-3 span::after {
+  background: #394baf;
+  content: "";
+  position: absolute;
+  width: 40px;
+  height: 6px;
+  margin-top: 13px;
+  transform: rotate(180deg);
+  transition: 0.5s ease-in-out;
+}
+
+.menu-btn-3 span::before {
+  margin-top: -12px;
+}
+
+.menu-btn-3 span::after {
+  margin-top: 12px;
+}
+
+.menu-btn-3.active span {
+  background: transparent;
+}
+
+.menu-btn-3.active span::before {
+  margin-top: 0;
+  transform: rotate(45deg);
+}
+
+.menu-btn-3.active span::after {
+  margin-top: 0;
+  transform: rotate(-45deg);
+}
+
+/* Menu Button 4 */
+.menu-btn-4 {
+  height: 32px;
+  width: 40px;
+  cursor: pointer;
+  transition: 0.5s ease-in;
+}
+
+.menu-btn-4 span,
+.menu-btn-4 span::before,
+.menu-btn-4 span::after {
+  background: rgb(67, 181, 1);
+  content: "";
+  position: absolute;
+  width: 40px;
+  height: 3px;
+  margin-top: 13px;
+  transition: 0.5s ease-in-out;
+}
+
+.menu-btn-4 span::before {
+  margin-top: -12px;
+}
+
+.menu-btn-4 span::after {
+  margin-top: 12px;
+}
+
+.menu-btn-4.active span,
+.menu-btn-4.active span::before,
+.menu-btn-4.active span::after {
+  border-radius: 1px 0 0 1px;
+}
+
+.menu-btn-4.active span::before {
+  right: 24px;
+  width: 17px;
+  top: 7.8px;
+  transform: rotate(-34deg);
+}
+
+.menu-btn-4.active span::after {
+  right: 24px;
+  width: 17px;
+  top: -7.8px;
+  transform: rotate(34deg);
+}
+
+/* Menu Button 5 */
+.menu-btn-5 {
+  height: 32px;
+  width: 40px;
+  cursor: pointer;
+}
+
+.menu-btn-5 span:nth-child(1),
+.menu-btn-5 span:nth-child(1)::before,
+.menu-btn-5 span:nth-child(1)::after {
+  background: #e91e63;
+  content: "";
+  position: absolute;
+  width: 40px;
+  height: 3px;
+  margin-top: 13px;
+  transition: 0.3s ease-in-out;
+}
+
+.menu-btn-5 span:nth-child(1)::before {
+  margin-top: -12px;
+  transition: 0.3s ease-in-out 0.3s;
+}
+
+.menu-btn-5 span:nth-child(1)::after {
+  margin-top: 12px;
+  transition: 0.3s ease-in-out 0.3s;
+}
+
+.menu-btn-5 span:nth-child(2) {
+  background: #e91e63;
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 3px;
+  margin-top: 13px;
+  transform: rotate(-45deg);
+  transition: 0.3s ease-in-out;
+}
+
+.menu-btn-5.active span:nth-child(1)::before,
+.menu-btn-5.active span:nth-child(1)::after {
+  margin-top: 0;
+}
+
+.menu-btn-5.active span:nth-child(1) {
+  transition: 0.5s ease-in-out 0.5s;
+  transform: rotate(45deg);
+}
+
+.menu-btn-5.active span:nth-child(2) {
+  width: 40px;
+  transition: 0.3s ease-in-out 0.8s;
+}
+
+/* Menu Button 6 */
+.menu-btn-6 {
+  height: 32px;
+  width: 40px;
+  cursor: pointer;
+}
+
+.menu-btn-6 span,
+.menu-btn-6 span::before,
+.menu-btn-6 span::after {
+  background: #795548;
+  content: "";
+  position: absolute;
+  width: 40px;
+  height: 3px;
+  margin-top: 13px;
+  transition: 0.3s ease-in-out 0.3s;
+}
+
+.menu-btn-6 span::before {
+  margin-top: -12px;
+  transition: 0.3s ease-in-out;
+}
+
+.menu-btn-6 span::after {
+  margin-top: 12px;
+  transition: 0.3s ease-in-out;
+}
+
+.menu-btn-6.active span {
+  background: transparent;
+  transition: 0.5s ease-in-out;
+  transform: rotate(-90deg);
+}
+
+.menu-btn-6.active span::before {
+  margin-top: 0;
+  transform: rotate(-45deg);
+  transition-delay: 0.5s;
+}
+
+.menu-btn-6.active span::after {
+  margin-top: 0;
+  transform: rotate(45deg);
+  transition-delay: 0.5s;
+}
+
+/* Menu Button 7 */
+.menu-btn-7 {
+  height: 40px;
+  width: 40px;
+  cursor: pointer;
+  position: relative;
+  border-radius: 100%;
+  border: 4px solid #00bcd4;
+  transition: 0.5s ease-in-out;
+}
+
+.menu-btn-7 span:nth-child(1),
+.menu-btn-7 span:nth-child(2) {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 5px;
+  margin-top: 18px;
+  background: #00bcd4;
+}
+
+.menu-btn-7 span:nth-child(1) {
+  right: 15.1px;
+  transform: rotate(45deg);
+}
+
+.menu-btn-7 span:nth-child(2) {
+  right: 4.5px;
+  transform: rotate(-45deg);
+}
+
+.menu-btn-7.active {
+  transform: rotateX(-180deg);
+}
+
+/* Menu Button 8 */
+.menu-btn-8 {
+  height: 40px;
+  width: 40px;
+  cursor: pointer;
+  position: relative;
+  border-radius: 100%;
+  border: 4px solid #9c27b0;
+}
+
+.menu-btn-8 span:nth-child(1),
+.menu-btn-8 span:nth-child(2) {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 5px;
+  margin-top: 18px;
+  background: #9c27b0;
+  transition: 0.5s ease-in-out;
+}
+
+.menu-btn-8 span:nth-child(1) {
+  right: 15.1px;
+  transform: rotate(45deg);
+}
+
+.menu-btn-8 span:nth-child(2) {
+  right: 4.5px;
+  transform: rotate(-45deg);
+}
+
+.menu-btn-8.active span:nth-child(1),
+.menu-btn-8.active span:nth-child(2) {
+  margin-top: 16px;
+}
+
+.menu-btn-8.active span:nth-child(1) {
+  transform: rotate(-45deg);
+}
+
+.menu-btn-8.active span:nth-child(2) {
+  transform: rotate(45deg);
+}
