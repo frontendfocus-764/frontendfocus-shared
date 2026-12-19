@@ -1,0 +1,54 @@
+* {
+  margin: 0;
+  padding: 0;
+  border: none;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #111;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#glow_box {
+  width: 100%;
+  max-width: 1080px;
+  font-family: "Droid Sans", sans-serif;
+  font-weight: 700;
+  font-size: 6vw;
+  text-align: center;
+}
+
+.glow_text {
+  color: #f5f5f5;
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+  transition: text-shadow 0.6s linear;
+}
+
+.glow_text:hover {
+  text-shadow:
+    0 0 5px #fff,
+    0 0 10px #fff,
+    0 0 20px #fff,
+    0 0 30px #fff;
+}
+
+#glow_box p.glow_text span.inner {
+  position: relative;
+  z-index: 2;
+}
+
+#glow_box:hover p.glow_text span.inner {
+  display: none;
+}
+
+#glow_box:hover p.glow_text::after {
+  content: 'Glowing & Responsive Text!';
+  position: relative;
+  z-index: 2;
+  color: #111;
+}
