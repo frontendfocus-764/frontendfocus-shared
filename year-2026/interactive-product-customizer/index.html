@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="frontendfocus.css">
+    <title>Interactive Product Customizer | SVG & CSS</title>
+</head>
+<body>
+    <main class="picker">
+    <figure class="mug">
+        <svg viewBox="0 0 400 400" role="img" aria-labelledby="mug-cap">
+        <defs>
+            <clipPath id="body"><path d="M95 110 Q92 270 120 320 Q140 352 200 354 Q260 352 280 320 Q308 270 305 110 Z"/></clipPath>
+            <linearGradient id="shade" x1="0" x2="1">
+            <stop offset="0" stop-color="#000" stop-opacity=".28"/>
+            <stop offset=".35" stop-color="#000" stop-opacity="0"/>
+            <stop offset=".7" stop-color="#fff" stop-opacity=".18"/>
+            <stop offset="1" stop-color="#000" stop-opacity=".25"/>
+            </linearGradient>
+            <!-- One drip outline, used for both the old coat and the new one -->
+            <path id="drip" d="M80 60 H320 V300 C305 300 300 322 288 322 C276 322 274 296 258 296 C242 296 244 330 228 330 C212 330 210 300 196 300 C180 300 182 318 168 318 C154 318 152 292 138 292 C124 292 122 312 108 312 C96 312 92 300 80 300 Z"/>
+        </defs>
+        <ellipse cx="200" cy="362" rx="130" ry="14" fill="#1b3c9e" opacity=".12"/>
+        <path d="M300 160 C370 150 380 260 296 268" fill="none" stroke="#e9e3d8" stroke-width="26" stroke-linecap="round"/>
+        <path class="mug__paint" d="M300 160 C370 150 380 260 296 268" fill="none" stroke="var(--glaze)" stroke-width="24" stroke-linecap="round"/>
+        <g clip-path="url(#body)">
+            <rect x="80" y="100" width="240" height="270" fill="#efe9de"/>
+            <use href="#drip" id="old-coat" fill="#1b3c9e"/>
+            <g class="mug__drip" id="new-coat"><use href="#drip" id="new-paint" fill="#1b3c9e"/></g>
+            <rect x="80" y="100" width="240" height="270" fill="url(#shade)"/>
+        </g>
+        <ellipse cx="200" cy="110" rx="105" ry="20" fill="#0f2766" opacity=".25"/>
+        <ellipse class="mug__paint" cx="200" cy="108" rx="105" ry="18" fill="none" stroke="var(--glaze)" stroke-width="6"/>
+        <path d="M128 140 Q122 220 138 290" stroke="#fff" stroke-width="9" stroke-linecap="round" fill="none" opacity=".35"/>
+        </svg>
+        <figcaption id="mug-cap">Cobalt glaze, fired at 1,240 °C</figcaption>
+    </figure>
+
+    <section>
+        <h1>One form, six glazes.</h1>
+        <p class="lead">Pick a glaze and it runs down the mug. The foot stays bare so the clay shows through.</p>
+
+        <fieldset class="swatches">
+        <legend>Glaze</legend>
+        <input type="radio" name="glaze" id="g-cobalt" value="cobalt" checked><label for="g-cobalt" style="--c:#1b3c9e">Cobalt</label>
+        <input type="radio" name="glaze" id="g-turquoise" value="turquoise"><label for="g-turquoise" style="--c:#1aa39c">Turquoise</label>
+        <input type="radio" name="glaze" id="g-coral" value="coral"><label for="g-coral" style="--c:#d9452f">Coral</label>
+        <input type="radio" name="glaze" id="g-night" value="night"><label for="g-night" style="--c:#1f2440">Night</label>
+        <input type="radio" name="glaze" id="g-milk" value="milk"><label for="g-milk" style="--c:#f6f4ee">Milk White</label>
+        <input type="radio" name="glaze" id="g-sun" value="sun"><label for="g-sun" style="--c:#f3b52a">Sun</label>
+        </fieldset>
+
+        <article class="card" aria-live="polite">
+        <h2 id="name">Speckled mug, cobalt</h2>
+        <p id="text">Deep Iznik blue. Thins out at the rim and pools darker toward the foot.</p>
+        <p class="card__row"><span class="card__price">$32</span> <span class="card__left" id="left">7 left from this firing</span></p>
+        </article>
+    </section>
+    </main>
+    <script src="frontendfocus.js"></script>
+</body>
+</html>
