@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="frontendfocus.css">
+    <title>Standing Blue Lamp Login with Physics Cord</title>
+</head>
+<body>
+    <!-- Floating Fireflies -->
+    <canvas id="fireflyCanvas"></canvas>
+
+    <div class="scene">
+        <!-- Left: Standing Blue Lamp with Physics Cord -->
+        <div class="lamp-area">
+        <div class="lamp-structure">
+            <!-- Curved Neck -->
+            <div class="lamp-neck"></div>
+            <!-- Blue Lamp Shade & Bulb -->
+            <div class="lamp-head">
+            <div class="lamp-cap"></div>
+            <div class="lamp-shade"></div>
+            <div class="lamp-bulb"></div>
+            <div class="light-cone"></div>
+            </div>
+            <!-- Vertical Stand & Base -->
+            <div class="lamp-pole"></div>
+            <div class="lamp-base"></div>
+
+            <!-- Interactive Multi-Directional Pull Rope -->
+            <canvas id="ropeCanvas" width="220" height="240"></canvas>
+            <div class="pull-hint" id="pullHint">Pull &amp; release cord &darr;</div>
+        </div>
+        </div>
+
+        <!-- Right: Glassmorphic Login Form -->
+        <div class="form-area">
+        <form class="login-card" id="loginCard" onsubmit="event.preventDefault()">
+            <div class="card-badge"><i class="fa-solid fa-bolt"></i> Login/SignUp</div>
+            <h2>Welcome Back</h2>
+            <p class="subtitle">Pull the blue lamp cord to sign in</p>
+
+            <div class="input-group">
+            <i class="fa-regular fa-user"></i>
+            <input type="text" placeholder="Username" required />
+            </div>
+
+            <div class="input-group">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" placeholder="Password" required />
+            </div>
+
+            <div class="form-options">
+            <label><input type="checkbox" /> Remember me</label>
+            <a href="#">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="login-btn">
+            <span>Login</span>
+            <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </form>
+        </div>
+    </div>
+    <script src="frontendfocus.js"></script>
+</body>
+</html>

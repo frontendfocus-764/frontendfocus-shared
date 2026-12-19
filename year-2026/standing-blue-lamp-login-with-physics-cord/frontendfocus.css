@@ -1,0 +1,341 @@
+@import url("https://googleapis.com");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: #07090e;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background 0.6s ease;
+  user-select: none;
+}
+
+body.lit {
+  background: radial-gradient(circle at 38% 40%, #0d2142 0%, #070b14 65%, #04060b 100%);
+}
+
+#fireflyCanvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Side-by-Side Stage */
+.scene {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 70px;
+  width: 100%;
+  max-width: 920px;
+  padding: 24px;
+}
+
+/* Standing Blue Lamp */
+.lamp-area {
+  position: relative;
+  width: 280px;
+  height: 430px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.lamp-structure {
+  position: relative;
+  width: 240px;
+  height: 410px;
+}
+
+.lamp-pole {
+  position: absolute;
+  bottom: 18px;
+  left: 58px;
+  width: 8px;
+  height: 310px;
+  background: linear-gradient(90deg, #1e293b, #334155, #1e293b);
+  border-radius: 4px;
+}
+
+.lamp-base {
+  position: absolute;
+  bottom: 0;
+  left: 14px;
+  width: 96px;
+  height: 20px;
+  background: linear-gradient(180deg, #1d4ed8, #1e3a8a);
+  border-radius: 12px 12px 4px 4px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+}
+
+.lamp-neck {
+  position: absolute;
+  top: 22px;
+  left: 58px;
+  width: 112px;
+  height: 76px;
+  border-top: 8px solid #334155;
+  border-left: 8px solid #334155;
+  border-right: 8px solid #334155;
+  border-radius: 60px 60px 0 0;
+}
+
+.lamp-head {
+  position: absolute;
+  top: 82px;
+  left: 102px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lamp-cap {
+  width: 26px;
+  height: 12px;
+  background: #1e40af;
+  border-radius: 6px 6px 0 0;
+}
+
+.lamp-shade {
+  width: 124px;
+  height: 56px;
+  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+  clip-path: polygon(22% 0%, 78% 0%, 100% 100%, 0% 100%);
+  border-radius: 0 0 10px 10px;
+  position: relative;
+  z-index: 3;
+  transition: filter 0.4s ease, background 0.4s ease;
+}
+
+body.lit .lamp-shade {
+  background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+  filter: drop-shadow(0 0 18px rgba(59, 130, 246, 0.7));
+}
+
+.lamp-bulb {
+  width: 32px;
+  height: 16px;
+  background: #1e293b;
+  border-radius: 0 0 18px 18px;
+  margin-top: -3px;
+  z-index: 2;
+  transition: background 0.3s ease, box-shadow 0.4s ease;
+}
+
+body.lit .lamp-bulb {
+  background: #e0f2fe;
+  box-shadow: 0 0 24px #38bdf8, 0 0 55px #3b82f6;
+}
+
+.light-cone {
+  position: absolute;
+  top: 62px;
+  left: -170px;
+  width: 560px;
+  height: 360px;
+  background: radial-gradient(
+    ellipse at 35% 0%,
+    rgba(56, 189, 248, 0.25) 0%,
+    rgba(37, 99, 235, 0.08) 45%,
+    transparent 75%
+  );
+  clip-path: polygon(36% 0%, 48% 0%, 100% 100%, 0% 100%);
+  pointer-events: none;
+  opacity: 0;
+  transform: scaleY(0.85);
+  transform-origin: top center;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+  z-index: 1;
+}
+
+body.lit .light-cone {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+#ropeCanvas {
+  position: absolute;
+  top: 132px;
+  left: 88px;
+  cursor: grab;
+  z-index: 6;
+}
+
+#ropeCanvas:active {
+  cursor: grabbing;
+}
+
+.pull-hint {
+  position: absolute;
+  top: 265px;
+  left: 112px;
+  font-size: 11px;
+  color: #64748b;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+body.lit .pull-hint {
+  opacity: 0.4;
+}
+
+/* Glassmorphic Login Form */
+.form-area {
+  position: relative;
+  z-index: 6;
+}
+
+.login-card {
+  width: 360px;
+  padding: 36px 30px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(147, 197, 253, 0.25);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  color: #f8fafc;
+
+  /* Hidden above screen initially */
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, -140px, 0) scale(0.92);
+}
+
+.login-card.smooth-drop {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  transition: transform 0.75s cubic-bezier(0.22, 1.25, 0.36, 1), opacity 0.45s ease;
+}
+
+.card-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #60a5fa;
+  background: rgba(59, 130, 246, 0.15);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+.login-card h2 {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: #94a3b8;
+  margin-bottom: 22px;
+}
+
+.input-group {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.input-group i {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #60a5fa;
+  font-size: 14px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px 14px 12px 40px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(15, 23, 42, 0.55);
+  color: #ffffff;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.input-group input::placeholder {
+  color: #64748b;
+}
+
+.input-group input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22);
+}
+
+.form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: #94a3b8;
+  margin-bottom: 18px;
+}
+
+.form-options label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.form-options a {
+  color: #60a5fa;
+  text-decoration: none;
+}
+
+.form-options a:hover {
+  text-decoration: underline;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #2563eb, #38bdf8);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.login-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(56, 189, 248, 0.45);
+}
+
+@media (max-width: 760px) {
+  .scene {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .lamp-area {
+    height: 290px;
+    transform: scale(0.8);
+  }
+}
